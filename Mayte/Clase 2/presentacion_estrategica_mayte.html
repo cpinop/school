@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estrategia de Crecimiento — Escuela de Música Mayté</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #12030b;
+      --bg-wine: #240716;
+      --card-bg: rgba(43, 11, 28, 0.75);
+      --card-border: rgba(212, 175, 95, 0.35);
+      --card-border-hover: rgba(229, 196, 126, 0.85);
+      --cream: #faf4ea;
+      --cream-muted: #d9cdbe;
+      --gold-dark: #916f31;
+      --gold: #c8a251;
+      --gold-light: #e6c87a;
+      --wine-light: #44132c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #2e091d 0%, #17040e 55%, #0b0106 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--cream);
+    }
+
+    /* Fixed Branding: Constanza Valentina */
+    .branding {
+      position: fixed;
+      bottom: 24px;
+      left: 36px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+    .branding .logo-script {
+      font-family: 'Allura', cursive;
+      font-size: 34px;
+      line-height: 0.9;
+      color: var(--gold-light);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+    .branding .tagline {
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 4px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    /* Fixed Navigation Controls */
+    .nav-controls {
+      position: fixed;
+      bottom: 24px;
+      right: 36px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(23, 4, 14, 0.85);
+      padding: 8px 16px;
+      border-radius: 40px;
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.25s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: var(--bg-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(200, 162, 81, 0.4);
+    }
+    .nav-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+      border-color: rgba(200, 162, 81, 0.2);
+    }
+    .home-btn {
+      font-size: 17px;
+    }
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 1px;
+      padding: 0 10px;
+      min-width: 65px;
+      text-align: center;
+    }
+
+    /* Presentation Deck */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 60px 90px;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .slide-content {
+      width: 100%;
+      max-width: 1180px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(38px, 4.5vw, 56px);
+      margin-bottom: 16px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    h2 {
+      font-size: clamp(28px, 3.2vw, 42px);
+      margin-bottom: 14px;
+    }
+    h2 em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+    .subtitle {
+      font-size: clamp(16px, 1.4vw, 20px);
+      color: var(--cream-muted);
+      max-width: 820px;
+      line-height: 1.5;
+      font-weight: 300;
+      margin-bottom: 26px;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: left;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--cream);
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--cream-muted);
+      line-height: 1.55;
+    }
+
+    /* Hero Slide 1 Specifics */
+    .hero-box {
+      border: 1px solid rgba(212, 175, 95, 0.4);
+      background: linear-gradient(145deg, rgba(46, 12, 31, 0.8), rgba(20, 3, 13, 0.9));
+      border-radius: 18px;
+      padding: 60px 65px;
+      max-width: 880px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+    .ornament {
+      color: var(--gold);
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    /* Diapositiva 3: PESTEL 6 Cajas Horizontales */
+    .pestel-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 15px;
+    }
+    .pestel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 28px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+      min-height: 240px;
+      text-align: center;
+    }
+    .pestel-box:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-6px) scale(1.02);
+      background: rgba(68, 19, 44, 0.9);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+    }
+    .pestel-box .letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 58px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .pestel-box .box-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .pestel-box .box-tag {
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(200, 162, 81, 0.12);
+      border: 1px solid rgba(200, 162, 81, 0.25);
+    }
+
+    /* Full-Screen Centered Modal Overlays (For PESTEL and Porter) */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 1, 7, 0.88);
+      backdrop-filter: blur(14px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      animation: modalFade 0.3s ease;
+    }
+    .modal-backdrop.active {
+      display: flex;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-window {
+      background: linear-gradient(145deg, #2b0b1c 0%, #15030e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.85);
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 22px 32px;
+      border-bottom: 1px solid rgba(200, 162, 81, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(36, 7, 22, 0.6);
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      font-size: 26px;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-header h3 span {
+      font-size: 13px;
+      color: var(--cream-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    .modal-close-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-close-btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+      transform: translateY(-1px);
+    }
+
+    .modal-content-scroll {
+      padding: 28px 36px 36px;
+      overflow-y: auto;
+      text-align: left;
+      flex-grow: 1;
+      user-select: text;
+    }
+    /* Custom Slim Gold Scrollbar */
+    .modal-content-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .modal-content-scroll::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.3);
+    }
+    .modal-content-scroll::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+      border-radius: 4px;
+    }
+    .modal-content-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--gold);
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .detail-list li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--cream);
+    }
+    .detail-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--gold);
+      font-size: 13px;
+    }
+    .detail-list li strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .modal-action-box {
+      background: rgba(200, 162, 81, 0.08);
+      border-left: 3px solid var(--gold-light);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+    .modal-action-box strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+    .modal-action-box p {
+      font-size: 14px;
+      color: var(--cream);
+      line-height: 1.55;
+    }
+
+    /* Porter Interactive Diagram (Slide 4) */
+    .porter-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      height: 480px;
+      margin: 0 auto;
+    }
+
+    .porter-center-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #4d1533 0%, #240716 80%);
+      border: 2px solid var(--gold);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 35px rgba(200, 162, 81, 0.35);
+      z-index: 10;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      padding: 12px;
+    }
+    .porter-center-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 0 45px rgba(230, 200, 122, 0.6);
+      border-color: var(--gold-light);
+    }
+    .porter-center-btn svg {
+      width: 44px;
+      height: 44px;
+      fill: none;
+      stroke: var(--gold-light);
+      stroke-width: 1.8;
+      margin-bottom: 6px;
+    }
+    .porter-center-btn span {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .porter-center-btn small {
+      font-size: 9px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* 5 Outer Force Nodes */
+    .force-node {
+      position: absolute;
+      width: 200px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      z-index: 8;
+    }
+    .force-node:hover {
+      border-color: var(--gold-light);
+      background: rgba(58, 16, 38, 0.95);
+      transform: scale(1.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .force-node .fn-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .force-node .fn-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--cream);
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .force-node .fn-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(200, 162, 81, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(200, 162, 81, 0.3);
+    }
+
+    /* Positions for 5 Forces */
+    .fn-top {
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .fn-top:hover {
+      transform: translateX(-50%) scale(1.06);
+    }
+    .fn-right {
+      top: 120px;
+      right: 15px;
+    }
+    .fn-bottom-right {
+      bottom: 20px;
+      right: 100px;
+    }
+    .fn-bottom-left {
+      bottom: 20px;
+      left: 100px;
+    }
+    .fn-left {
+      top: 120px;
+      left: 15px;
+    }
+
+    .porter-svg-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .porter-arrow {
+      stroke: var(--gold-dark);
+      stroke-width: 1.8;
+      stroke-dasharray: 4 3;
+      fill: none;
+      opacity: 0.75;
+    }
+
+    /* FODA Comparison Visual (Slide 5) */
+    .foda-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+      max-width: 1040px;
+    }
+    .foda-column {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 26px;
+      border: 1px solid var(--card-border);
+      text-align: left;
+    }
+    .foda-column.positive {
+      border-top: 4px solid var(--gold-light);
+    }
+    .foda-column.challenge {
+      border-top: 4px solid #b84b6f;
+    }
+    .foda-column h3 {
+      font-size: 21px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .foda-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .foda-list li {
+      font-size: 14px;
+      color: var(--cream-muted);
+      line-height: 1.5;
+      padding-left: 20px;
+      position: relative;
+    }
+    .foda-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 11px;
+      top: 3px;
+    }
+
+    /* Strategy Cruce Slides (Slides 7, 8, 9, 10) */
+    .cruce-card {
+      background: linear-gradient(135deg, rgba(50, 14, 32, 0.85) 0%, rgba(24, 4, 15, 0.95) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 34px 40px;
+      max-width: 900px;
+      text-align: left;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+    }
+    .cruce-pairing {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .cruce-badge {
+      background: rgba(200, 162, 81, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .cruce-plus {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .cruce-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--cream);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    .cruce-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--cream-muted);
+      margin-bottom: 24px;
+    }
+    .cruce-action {
+      background: rgba(14, 2, 9, 0.6);
+      border-left: 3px solid var(--gold-light);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+    }
+    .cruce-action strong {
+      color: var(--gold-light);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .cruce-action p {
+      font-size: 14px;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+
+    /* Questions Slide (Slide 11) */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1040px;
+      margin-top: 10px;
+    }
+    .q-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: left;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .q-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(200, 162, 81, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-text h4 {
+      font-size: 15px;
+      color: var(--cream);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .q-text p {
+      font-size: 13px;
+      color: var(--cream-muted);
+      line-height: 1.45;
+    }
+
+    .pill-list {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: rgba(200, 162, 81, 0.12);
+      border: 1px solid rgba(200, 162, 81, 0.35);
+      border-radius: 30px;
+      padding: 9px 20px;
+      font-size: 13px;
+      color: var(--cream);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .pill strong {
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Branding (Bottom Left) -->
+  <div class="branding">
+    <div class="logo-script">Constanza Valentina</div>
+    <div class="tagline">Conócete · Decide · Diseña · Ejecuta</div>
+  </div>
+
+  <!-- Fixed Navigation Controls (Bottom Right) -->
+  <nav class="nav-controls" aria-label="Navegación de presentación">
+    <button class="nav-btn home-btn" id="homeBtn" title="Ir al Inicio" aria-label="Inicio">⌂</button>
+    <button class="nav-btn" id="prevBtn" title="Anterior" aria-label="Anterior">←</button>
+    <span class="slide-counter" id="slideCounter">1 / 11</span>
+    <button class="nav-btn" id="nextBtn" title="Siguiente" aria-label="Siguiente">→</button>
+  </nav>
+
+  <!-- Presentation Slides Deck -->
+  <main class="deck">
+
+    <!-- Diapositiva 1: Portada y Propósito (Limpia y Centrada) -->
+    <section class="slide active" id="slide-1">
+      <div class="slide-content">
+        <div class="hero-box">
+          <div class="ornament">✦</div>
+          <p class="eyebrow">Estrategia de Crecimiento · Monterrey 2026</p>
+          <h1>Bienvenida, <em>Mayté</em></h1>
+          <p class="subtitle" style="margin-bottom: 0;">De clases particulares a una academia de música sostenible, diferenciada y con procesos que trabajan para ti.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 2: Las 3 Lentes Estratégicas -->
+    <section class="slide" id="slide-2">
+      <div class="slide-content">
+        <p class="eyebrow">Marco de Trabajo</p>
+        <h2>¿Cómo miramos tu proyecto? <em>Tres lentes clave</em></h2>
+        <p class="subtitle">No tomamos decisiones a ciegas. Usamos tres perspectivas complementarias para trazar un camino seguro.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-badge">Lente 1 · Afuera</span>
+            <h3>Análisis PESTEL</h3>
+            <p><strong>El clima general:</strong> Revisa el contexto de Monterrey en dinero, hábitos familiares, tecnología y leyes que impactan tu servicio.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Lente 2 · El Sector</span>
+            <h3>Cinco Fuerzas de Porter</h3>
+            <p><strong>El terreno de juego:</strong> Analiza qué hacen las otras academias, los sustitutos digitales (apps) y cómo eligen los padres de familia.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Lente 3 · Tú</span>
+            <h3>Diagnóstico FODA</h3>
+            <p><strong>El espejo y la brújula:</strong> Cruza lo que pasa en el mercado con tu talento pedagógico y tus cuellos de botella para tomar acción.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 3: Lente 1 - PESTEL (6 Cajas Interactivas) -->
+    <section class="slide" id="slide-3">
+      <div class="slide-content">
+        <p class="eyebrow">Lente 1 · Entorno Externo (Monterrey 2026)</p>
+        <h2>Análisis PESTEL: <em>Explora cada dimensión</em></h2>
+        <p class="subtitle">Haz clic en cada caja para desplegar el análisis exhaustivo y detallado de cada factor del entorno:</p>
+
+        <div class="pestel-row">
+          <!-- P: Político -->
+          <div class="pestel-box" data-pestel="p">
+            <div class="letter">P</div>
+            <div class="box-title">Político</div>
+            <span class="box-tag">✦ Explorar</span>
+          </div>
+
+          <!-- E: Económico -->
+          <div class="pestel-box" data-pestel="e">
+            <div class="letter">E</div>
+            <div class="box-title">Económico</div>
+            <span class="box-tag">✦ Explorar</span>
+          </div>
+
+          <!-- S: Social -->
+          <div class="pestel-box" data-pestel="s">
+            <div class="letter">S</div>
+            <div class="box-title">Social</div>
+            <span class="box-tag">✦ Explorar</span>
+          </div>
+
+          <!-- T: Tecnológico -->
+          <div class="pestel-box" data-pestel="t">
+            <div class="letter">T</div>
+            <div class="box-title">Tecnológico</div>
+            <span class="box-tag">✦ Explorar</span>
+          </div>
+
+          <!-- E: Ambiental -->
+          <div class="pestel-box" data-pestel="amb">
+            <div class="letter">E</div>
+            <div class="box-title">Ambiental</div>
+            <span class="box-tag">✦ Explorar</span>
+          </div>
+
+          <!-- L: Legal -->
+          <div class="pestel-box" data-pestel="l">
+            <div class="letter">L</div>
+            <div class="box-title">Legal</div>
+            <span class="box-tag">✦ Explorar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 4: Porter Interactivo con Centro y 5 Fuerzas -->
+    <section class="slide" id="slide-4">
+      <div class="slide-content">
+        <p class="eyebrow">Lente 2 · Estructura Competitiva</p>
+        <h2>Las 5 Fuerzas de Porter: <em>Explora el Terreno</em></h2>
+        <p class="subtitle">Haz clic en cada fuerza para ver el análisis exhaustivo, o en el centro para ver las conclusiones generales.</p>
+
+        <div class="porter-wrapper">
+          <svg class="porter-svg-canvas" viewBox="0 0 980 480">
+            <line x1="490" y1="240" x2="490" y2="70" class="porter-arrow" />
+            <line x1="490" y1="240" x2="780" y2="160" class="porter-arrow" />
+            <line x1="490" y1="240" x2="710" y2="400" class="porter-arrow" />
+            <line x1="490" y1="240" x2="270" y2="400" class="porter-arrow" />
+            <line x1="490" y1="240" x2="200" y2="160" class="porter-arrow" />
+          </svg>
+
+          <!-- Centro: Escuela de Música Mayté -->
+          <button class="porter-center-btn" id="centerBtn" title="Ver Conclusiones Generales del Porter">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 21h18M4 18h16M5 18V9l7-5 7 5v9M9 18v-5h6v5" />
+            </svg>
+            <span>Escuela de Música</span>
+            <small>✦ Conclusión ✦</small>
+          </button>
+
+          <!-- 1. Rivalidad (Top) -->
+          <div class="force-node fn-top" data-force="rivalidad">
+            <span class="fn-num">01 · Competencia</span>
+            <div class="fn-title">Rivalidad Actual</div>
+            <span class="fn-tag">Presión Alta</span>
+          </div>
+
+          <!-- 2. Clientes (Right) -->
+          <div class="force-node fn-right" data-force="clientes">
+            <span class="fn-num">02 · Familias</span>
+            <div class="fn-title">Poder de Clientes</div>
+            <span class="fn-tag">Presión Alta</span>
+          </div>
+
+          <!-- 3. Sustitutos (Bottom Right) -->
+          <div class="force-node fn-bottom-right" data-force="sustitutos">
+            <span class="fn-num">03 · Apps y Videos</span>
+            <div class="fn-title">Sustitutos</div>
+            <span class="fn-tag">Presión Media-Alta</span>
+          </div>
+
+          <!-- 4. Nuevos Entrantes (Bottom Left) -->
+          <div class="force-node fn-bottom-left" data-force="entrantes">
+            <span class="fn-num">04 · Nuevos Profesores</span>
+            <div class="fn-title">Nuevos Entrantes</div>
+            <span class="fn-tag">Presión Media-Alta</span>
+          </div>
+
+          <!-- 5. Proveedores (Left) -->
+          <div class="force-node fn-left" data-force="proveedores">
+            <span class="fn-num">05 · Docentes</span>
+            <div class="fn-title">Proveedores</div>
+            <span class="fn-tag">Presión Media</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 5: Lente 3 - FODA (El Espejo) -->
+    <section class="slide" id="slide-5">
+      <div class="slide-content">
+        <p class="eyebrow">Lente 3 · Diagnóstico Interno</p>
+        <h2>El espejo: <em>Tu gran motor y tu freno actual</em></h2>
+        <p class="subtitle">Tu activo más valioso es tu pedagogía; tu mayor limitante es hacer todo el trabajo a mano.</p>
+        <div class="foda-container">
+          <div class="foda-column positive">
+            <h3><span>✦</span> Tus Fortalezas (Tu Motor)</h3>
+            <ul class="foda-list">
+              <li><strong>Dominio pedagógico superior:</strong> Metodología estructurada y probada con resultados reales.</li>
+              <li><strong>Lealtad y confianza familiar:</strong> Alumnos que permanecen y recomiendan por trato personal.</li>
+              <li><strong>Demanda natural comprobada:</strong> Alumnos nuevos que llegan sin necesidad de pagar publicidad costosa.</li>
+              <li><strong>Apoyo cercano en comunicación:</strong> Red cercana que respalda la difusión y la imagen.</li>
+            </ul>
+          </div>
+          <div class="foda-column challenge">
+            <h3><span>✦</span> Tus Debilidades (Tu Freno)</h3>
+            <ul class="foda-list">
+              <li><strong>Gestión 100% manual:</strong> Explicas lo mismo decenas de veces por mensajes individuales.</li>
+              <li><strong>Horas perdidas coordinando:</strong> Agendas y cobros manuales que consumen tu tiempo libre.</li>
+              <li><strong>Dependencia total de Mayté:</strong> Si tú no atiendes el teléfono, la escuela se detiene por completo.</li>
+              <li><strong>Falta de estandarización:</strong> El método está en tu cabeza, pero aún no en guías para delegar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 6: La Gran Conclusión Estratégica (Para Jóvenes) -->
+    <section class="slide" id="slide-6">
+      <div class="slide-content">
+        <p class="eyebrow">Posicionamiento Diferenciado</p>
+        <h2>La Gran Conclusión: <em>¿Qué seremos?</em></h2>
+        <p class="subtitle">No seremos una academia genérica ni un profesor particular aislado. Crearemos una categoría propia.</p>
+        <div class="hero-box" style="padding: 38px 46px; margin-top: 10px;">
+          <div style="font-size: 13px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; font-weight: 600;">Tu Océano Azul en Monterrey</div>
+          <h1 style="font-size: 34px; margin-bottom: 14px;">Academia Boutique de Música<br><em>para Jóvenes</em></h1>
+          <p style="font-size: 17px; color: var(--cream); max-width: 720px; margin: 0 auto 20px; line-height: 1.5;">
+            «Un espacio formativo donde los jóvenes no solo aprenden técnica, sino que desarrollan su identidad, pertenecen a una comunidad creativa y se presentan con seguridad en un escenario real.»
+          </p>
+          <div class="pill-list" style="margin-top: 10px;">
+            <div class="pill">Metas Trimestrales (No horas sueltas)</div>
+            <div class="pill">Recitales y Escenario</div>
+            <div class="pill">Seguimiento Directo y Comunicación</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 7: Cruce FO (Explotar) -->
+    <section class="slide" id="slide-7">
+      <div class="slide-content">
+        <p class="eyebrow">Matriz Cruzada · Estrategia FO</p>
+        <h2>Aprovechar Oportunidades con <em>tus Fortalezas</em></h2>
+        <p class="subtitle">Cómo usamos tu talento pedagógico para conquistar el mercado familiar de Monterrey:</p>
+        <div class="cruce-card">
+          <div class="cruce-pairing">
+            <span class="cruce-badge">Fortaleza: Pedagogía y Confianza</span>
+            <span class="cruce-plus">+</span>
+            <span class="cruce-badge">Oportunidad: Familias dispuestas a pagar</span>
+          </div>
+          <div class="cruce-title">Lanzar un «Programa Insignia Trimestral» de 12 semanas</div>
+          <p class="cruce-desc">
+            Dejamos de vender la clase suelta por hora. Ofrecemos ciclos de 12 semanas que incluyen clases progresivas, reporte de avance mensual y derecho al recital trimestral en un foro cultural.
+          </p>
+          <div class="cruce-action">
+            <strong>Impacto Estratégico</strong>
+            <p>Elevamos el valor percibido, aseguramos ingresos recurrentes por adelantado y motivamos al alumno con una meta de presentación real.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 8: Cruce FA (Defender) -->
+    <section class="slide" id="slide-8">
+      <div class="slide-content">
+        <p class="eyebrow">Matriz Cruzada · Estrategia FA</p>
+        <h2>Blindarte ante la <em>Guerra de Precios y Apps</em></h2>
+        <p class="subtitle">Cómo tu calidad humana y comunidad te protegen de sustitutos y clases baratas:</p>
+        <div class="cruce-card">
+          <div class="cruce-pairing">
+            <span class="cruce-badge">Fortaleza: Trato personal y empatía</span>
+            <span class="cruce-plus">+</span>
+            <span class="cruce-badge">Amenaza: Clases muestra gratis y apps</span>
+          </div>
+          <div class="cruce-title">No regalar clases muestra: Vender «Diagnóstico y Plan Musical»</div>
+          <p class="cruce-desc">
+            Regalar clases atrae prospectos indecisos que buscan lo más barato. En su lugar, ofrecemos una sesión de diagnóstico profesional donde evalúas al alumno y le entregas su ruta de aprendizaje.
+          </p>
+          <div class="cruce-action">
+            <strong>Impacto Estratégico</strong>
+            <p>Una app puede enseñar notas, pero no enseña a tocar con otros ni corrige postura. La comunidad y el escenario hacen que el alumno no quiera cambiarse de academia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 9: Cruce DO (Corregir) -->
+    <section class="slide" id="slide-9">
+      <div class="slide-content">
+        <p class="eyebrow">Matriz Cruzada · Estrategia DO</p>
+        <h2>Resolver tu Cuello de Botella con <em>Tecnología Simple</em></h2>
+        <p class="subtitle">Cómo eliminar la saturación manual utilizando herramientas digitales de bajo costo:</p>
+        <div class="cruce-card">
+          <div class="cruce-pairing">
+            <span class="cruce-badge">Debilidad: Atención manual y agenda lenta</span>
+            <span class="cruce-plus">+</span>
+            <span class="cruce-badge">Oportunidad: WhatsApp Business y Agendas digitales</span>
+          </div>
+          <div class="cruce-title">Automatizar el primer contacto y la coordinación de horarios</div>
+          <p class="cruce-desc">
+            Configurar WhatsApp Business con catálogo de programas y respuestas rápidas. Implementar un breve formulario previo donde el interesado indica edad, instrumento y horarios disponibles antes de hablar contigo.
+          </p>
+          <div class="cruce-action">
+            <strong>Impacto Estratégico</strong>
+            <p>Recuperas entre 5 y 8 horas semanales. El prospecto llega ya informado y filtrado, y tú solo intervienes para cerrar la inscripción.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 10: Cruce DA (Neutralizar Peligros) -->
+    <section class="slide" id="slide-10">
+      <div class="slide-content">
+        <p class="eyebrow">Matriz Cruzada · Estrategia DA</p>
+        <h2>Neutralizar el Mayor Peligro: <em>Crecimiento Inteligente</em></h2>
+        <p class="subtitle">Cómo protegernos del riesgo financiero de rentar un local antes de tiempo:</p>
+        <div class="cruce-card">
+          <div class="cruce-pairing">
+            <span class="cruce-badge">Debilidad: Modelo unipersonal</span>
+            <span class="cruce-plus">+</span>
+            <span class="cruce-badge">Amenaza: Costos fijos altos de local</span>
+          </div>
+          <div class="cruce-title">Crecimiento Ligero (Asset-Light): Validar antes de rentar</div>
+          <p class="cruce-desc">
+            No rentaremos un local comercial con depósito y adecuaciones acústicas hasta contar con una base de <strong>30 alumnos constantes</strong> que paguen la renta. Para los recitales, rentamos auditorios o espacios por horas.
+          </p>
+          <div class="cruce-action">
+            <strong>Impacto Estratégico</strong>
+            <p>Cero riesgo de quiebra por costos fijos. Crecemos con la caja que generan los propios alumnos y damos el paso a sede física con seguridad financiera total.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 11: Preguntas de Diagnóstico y Costeo para Mayté -->
+    <section class="slide" id="slide-11">
+      <div class="slide-content">
+        <p class="eyebrow">Construyamos Juntas · Diagnóstico y Costeo</p>
+        <h2>Hacia tus Números Reales: <em>4 Preguntas Clave</em></h2>
+        <p class="subtitle">Para aterrizar el costeo y viabilidad financiera de tu academia, reflexionemos sobre estos 4 puntos:</p>
+        <div class="questions-grid">
+          <div class="q-item">
+            <div class="q-num">1</div>
+            <div class="q-text">
+              <h4>Estructura de Paquetes / Cursos</h4>
+              <p>Si quisieras dejar de vender horas sueltas y empezar a vender paquetes de clases, es decir, cursos: ¿de cuántas clases te convendría hacer esos paquetes según instrumento?</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-num">2</div>
+            <div class="q-text">
+              <h4>Fijación de Precio</h4>
+              <p>Considerando lo que cobras hoy y los precios de mercado: ¿en cuánto venderías esos paquetes de clases?</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-num">3</div>
+            <div class="q-text">
+              <h4>Cobertura de Arriendo</h4>
+              <p>Considerando costos de arriendo: ¿cuántos paquetes de clases necesitarías vender para cubrir el costo de arriendo aproximadamente?</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <div class="q-num">4</div>
+            <div class="q-text">
+              <h4>Otros Costos Fijos</h4>
+              <p>Además del arriendo: ¿tendrías otros costos fijos que pagar mes a mes, independiente de si vendes o no?</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 24px; background: rgba(200, 162, 81, 0.12); border: 1px solid var(--gold); border-radius: 30px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 10px;">
+          <span style="color: var(--gold-light); font-size: 16px;">✦</span>
+          <span style="font-size: 14px; font-weight: 600; color: var(--cream); letter-spacing: 0.5px;">Traer estas preguntas respondidas para pasar a consejos de costeo la próxima clase</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Universal Modal for Detailed Views (PESTEL & Porter) -->
+  <div class="modal-backdrop" id="universalModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modalTitle">Título Detallado <span>Subtítulo</span></h3>
+        <button class="modal-close-btn" id="modalCloseBtn">✕ Cerrar y volver</button>
+      </div>
+      <div class="modal-content-scroll" id="modalBody">
+        <!-- Injected Content -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navigation State
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const counter = document.getElementById('slideCounter');
+
+    function updateNav() {
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === currentSlide);
+      });
+      counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        currentSlide = index;
+        updateNav();
+      }
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    homeBtn.addEventListener('click', () => goToSlide(0));
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('universalModal');
+      if (modal.classList.contains('active')) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        goToSlide(0);
+      }
+    });
+
+    // Modal Manager
+    const universalModal = document.getElementById('universalModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function openModal(titleHtml, bodyHtml) {
+      modalTitle.innerHTML = titleHtml;
+      modalBody.innerHTML = bodyHtml;
+      universalModal.classList.add('active');
+      modalBody.scrollTop = 0;
+    }
+
+    function closeModal() {
+      universalModal.classList.remove('active');
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    universalModal.addEventListener('click', (e) => {
+      if (e.target === universalModal) closeModal();
+    });
+
+    // PESTEL Exhaustive Data
+    const pestelData = {
+      p: {
+        title: "P — Factor Político <span>· Regulación y Gobernanza</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Reestructuración y autoridad en protección de datos:</strong> Con la reorganización institucional federal, la supervisión de la protección de datos personales de particulares se concentró en la Secretaría Anticorrupción y Buen Gobierno. Obliga a que cualquier academia que recabe datos personales mediante formularios digitales o WhatsApp cuente con un protocolo explícito y transparente.</li>
+            <li><strong>Políticas estatales de impulso a la cultura y juventud:</strong> Los municipios del área metropolitana (Monterrey, San Pedro, San Nicolás, Santa Catarina) promueven agendas de juventud y certámenes artísticos, abriendo oportunidades para vincular ensambles estudiantiles con foros culturales locales.</li>
+            <li><strong>Sede de proyección internacional consolidada:</strong> La reciente celebración de la Copa Mundial FIFA 2026 en Monterrey consolidó la infraestructura urbana y la proyección de la marca-ciudad, fortaleciendo el orgullo regional y la atracción de profesionistas y familias a la entidad.</li>
+            <li><strong>Certidumbre y clima para pymes locales:</strong> La estabilidad en normativas de fomento al autoempleo e industrias creativas favorece la formalización gradual de emprendimientos de servicios educativos sin trabas excesivas.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Lectura para Mayté</strong>
+            <p>El entorno político es propicio para proyectos educativos; la clave inmediata es asegurar un aviso de privacidad claro al pedir datos de contacto o fotos de recitales de los jóvenes.</p>
+          </div>
+        `
+      },
+      e: {
+        title: "E — Factor Económico <span>· Poder Adquisitivo y Estructura de Precios</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Ingreso corriente familiar muy favorable:</strong> Nuevo León registra un ingreso promedio de <strong>$119,033 MXN trimestrales por hogar</strong> en zonas urbanas (INEGI, ENIGH), situándose entre los más altos de México. Esto garantiza presupuesto familiar disponible para educación artística complementaria.</li>
+            <li><strong>Fuerte dinamismo del empleo formal:</strong> Con más de 2 millones de trabajadores asegurados en el IMSS en el estado, la clase media y profesionista cuenta con flujos de ingreso estables que permiten sostener cuotas mensuales regulares.</li>
+            <li><strong>Inflación persistente en servicios personales:</strong> La inflación en servicios formativos y extracurriculares se mantiene activa. Esto enseña que <em>competir por precio bajo destruye el margen</em>; la tarifa debe reflejar calidad y absorber costos futuros.</li>
+            <li><strong>Estructura comprobada de precios de música en Monterrey:</strong>
+              <br>• <em>Profesores particulares independientes:</em> $150 a $350 MXN por hora.
+              <br>• <em>Academias locales consolidadas (VR Music, Da Capo, ALMMA):</em> $1,200 a $2,600 MXN mensuales por alumno.
+              <br>• <em>Franquicias e institutos premium (School of Rock, CEDEM Yamaha):</em> $2,800 a $4,500+ MXN mensuales.</li>
+            <li><strong>Régimen Fiscal RESICO accesible:</strong> Régimen Simplificado de Confianza para personas físicas con actividad empresarial: tasa reducida de ISR de solo <strong>1% al 2.5%</strong> hasta $3.5 millones MXN anuales, lo que permite emitir factura formal (CFDI) a familias que lo requieren sin asfixiar la rentabilidad.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Lectura para Mayté</strong>
+            <p>Hay un claro espacio de mercado intermedio: entre el profesor informal de $250/h y la franquicia de $3,500/mes. Mayté puede cobrar paquetes mensuales de $1,800 a $2,400 MXN con un programa bien estructurado.</p>
+          </div>
+        `
+      },
+      s: {
+        title: "S — Factor Sociocultural <span>· Hábitos Familiares y Expectativas</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Alto interés declarado en aprender música:</strong> Encuestas de la industria reflejan que más del 65% de las familias mexicanas considera fundamental la formación musical; las barreras históricas eran el costo y la falta de organización del tiempo.</li>
+            <li><strong>Mercado potencial amplio de jóvenes:</strong> Nuevo León cuenta con una población de más de 900 mil jóvenes en edad formativa escolar, concentrados principalmente en la zona conurbada de Monterrey.</li>
+            <li><strong>Prioridad en desarrollo socioemocional y disciplina:</strong> Los padres buscan actividades extracurriculares que alejen a los jóvenes de la adicción a pantallas y redes, fomentando concentración, autoestima y socialización presencial sana.</li>
+            <li><strong>Exigencia de progreso visible y escenario:</strong> Las familias no quieren pagar clases de teoría abstracta durante un año sin ver resultados. Exigen que los jóvenes toquen piezas reales en pocas semanas y las presenten en recitales o ensambles.</li>
+            <li><strong>Hábito de aprendizaje mixto consolidado:</strong> Los estudiantes contemporáneos usan apps, tutoriales y audios como soporte diario, pero valoran enormemente el vínculo de confianza y motivación que solo un mentor humano puede aportar.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Lectura para Mayté</strong>
+            <p>El valor que compran los padres es la transformación personal del joven: su seguridad, sus recitales y pertenecer a un grupo con intereses artísticos comunes.</p>
+          </div>
+        `
+      },
+      t: {
+        title: "T — Factor Tecnológico <span>· Digitalización y Automatización</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Alta conectividad móvil en el hogar:</strong> Más del 85% de la población urbana y el 97% de los usuarios de internet se conectan permanentemente por smartphone en Nuevo León (ENDUTIH de INEGI).</li>
+            <li><strong>WhatsApp como canal empresarial predilecto:</strong> En México, WhatsApp no es solo una app de mensajería; es la plataforma dominante para consultar catálogos, agendar clases, enviar recordatorios y resolver pagos con alta tasa de respuesta inmediata.</li>
+            <li><strong>Herramientas de automatización de costo cero o mínimo:</strong>
+              <br>• <em>WhatsApp Business:</em> Mensaje de bienvenida, respuestas rápidas a preguntas frecuentes y catálogo de paquetes.
+              <br>• <em>Formularios breves (Google Forms/Tally):</em> Permiten captar edad, nivel previo, instrumento y horarios deseados antes de realizar una llamada.
+              <br>• <em>Agendamiento digital (Calendly/Google Calendar):</em> Elimina el desgaste de coordinar horarios manualmente.</li>
+            <li><strong>Apps de música (Simply Piano, Yousician, Duolingo Music):</strong> Aunque son sustitutos digitales masivos, tienen un límite pedagógico: enseñan digitación básica, pero no corrigen técnica, vicios posturales, dinámica expresiva ni ofrecen interacción de ensamble.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Lectura para Mayté</strong>
+            <p>La tecnología es tu mayor aliada para dejar de ser la 'secretaria' de tu propio negocio y recuperar hasta 8 horas semanales de tiempo libre.</p>
+          </div>
+        `
+      },
+      amb: {
+        title: "E — Factor Ambiental <span>· Clima y Espacios Operativos</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Clima extremo en Monterrey:</strong> Veranos con temperaturas superiores a 40 °C y frentes fríos o lluvias intensas repentinas en otoño/invierno que complican la movilidad vial metropolitana.</li>
+            <li><strong>Necesidad de climatización eficiente:</strong> Cualquier espacio docente físico requiere sistemas de aire acondicionado eficientes (Mini-Split inverter) con mantenimiento al día para garantizar confort térmico continuo.</li>
+            <li><strong>Alternativa híbrida de continuidad:</strong> Disponer de sesiones de respaldo por videollamada o clases de recuperación programadas asegura que ninguna clase se pierda por contingencias de lluvia extrema o tráfico colapsado.</li>
+            <li><strong>Aislamiento acústico y normativas de ruido:</strong> La enseñanza musical produce niveles sonoros que, en zonas habitacionales, provocan conflictos vecinales. El acondicionamiento acústico (paneles absorbentes y doble puerta) es esencial al evaluar un local físico.</li>
+            <li><strong>Estrés hídrico y resiliencia de servicios:</strong> La gestión del agua en Nuevo León exige que los inmuebles cuenten con tinaco o cisterna para garantizar funcionamiento sanitario ininterrumpido.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Lectura para Mayté</strong>
+            <p>El clima y el tráfico justifican tener reglas claras de puntualidad y una opción en línea de emergencia; si se busca local físico, la acústica y el clima son prioridad #1.</p>
+          </div>
+        `
+      },
+      l: {
+        title: "L — Factor Legal y Normativo <span>· Cumplimiento y Trámites</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Educación No Formal (Sin necesidad de RVOE):</strong> Las academias de cursos libres, talleres de instrumento y diplomados de música <strong>no requieren Reconocimiento de Validez Oficial de Estudios (RVOE)</strong>. Esto simplifica radicalmente el arranque y evita costos de supervisión escolar formal.</li>
+            <li><strong>Protección de datos de menores y jóvenes (LFPDPPP):</strong> Al registrar prospectos y alumnos, la ley mexicana exige contar con un Aviso de Privacidad visible y recabar la autorización expresa de los padres para el uso de datos de contacto y publicación de fotografías de recitales en redes.</li>
+            <li><strong>Permisos para local comercial físico:</strong> En caso de arrendar un local, el municipio solicita factibilidad de uso de suelo comercial, licencia de funcionamiento, visto bueno de Protección Civil (rutas de evacuación, extintores vigentes y señalética) y pago de derechos a la SACM si se ejecutan obras públicas en conciertos abiertos.</li>
+            <li><strong>Marco laboral para contratación de personal:</strong> Si en el futuro se contrata a profesores asistentes, deben respetarse las normas de subordinación de la Ley Federal del Trabajo y el alta patronal ante el IMSS, o estructurarse bajo convenios claros de prestación de servicios si son independientes.</li>
+            <li><strong>Formalidad fiscal simplificada:</strong> Emisión de comprobantes fiscales digitales por internet (CFDI) a través del régimen RESICO para brindar certidumbre a las familias que deducen gastos formativos.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Lectura para Mayté</strong>
+            <p>El camino legal para operar cursos de música es ágil y accesible. El primer paso formal no es un permiso complejo, sino un aviso de privacidad bien redactado y facturación en RESICO.</p>
+          </div>
+        `
+      }
+    };
+
+    // Attach click events to PESTEL boxes
+    document.querySelectorAll('.pestel-box').forEach(box => {
+      box.addEventListener('click', () => {
+        const key = box.getAttribute('data-pestel');
+        const data = pestelData[key];
+        if (data) openModal(data.title, data.html);
+      });
+    });
+
+    // Porter Exhaustive Data
+    const porterExhaustiveData = {
+      rivalidad: {
+        title: "01. Rivalidad entre Competidores Existentes <span>· Presión Alta</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Convivencia de múltiples modelos en Monterrey:</strong>
+              <br>• <em>Franquicias de prestigio:</em> School of Rock (Monterrey/San Pedro) y CEDEM Yamaha, con marcas posicionadas, costos altos e instalaciones completas.
+              <br>• <em>Academias locales consolidadas:</em> VR Music Academy, Da Capo Instituto Superior, ALMMA, Centro Musical Pro, Apolo y Escuela 66, que ofrecen piano, canto, guitarra, batería y ensambles.
+              <br>• <em>Profesores particulares independientes:</em> Decenas de docentes anunciados en plataformas como Superprof con tarifas desde $150 a $300 MXN por hora.</li>
+            <li><strong>La práctica común de la 'clase muestra gratis':</strong> Muchas academias regalan la primera sesión para atraer prospectos. Esto acostumbra al cliente a buscar lo gratuito y presiona los precios a la baja, castigando el margen de los proyectos pequeños.</li>
+            <li><strong>Falta de diferenciación real:</strong> La mayoría de los competidores ofrece el mismo catálogo genérico: 'clases de piano, canto y guitarra para todas las edades'. Pocas academias tienen un método de progreso trimestral documentado y visible.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Estrategia de Respuesta para Mayté</strong>
+            <p><strong>No competir por catálogo ni por precio.</strong> En lugar de regalar clases muestra, ofrecer una 'Sesión de Diagnóstico y Plan Musical'. Posicionarse como <em>Academia Boutique para Jóvenes</em>: un método de 12 semanas que culmina en un recital real frente a su familia.</p>
+          </div>
+        `
+      },
+      clientes: {
+        title: "02. Poder de Negociación de los Clientes (Familias) <span>· Presión Alta</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Amplio abanico de alternativas:</strong> Las familias cuentan con múltiples opciones para sus hijos (deportes, idiomas, robótica, otras academias o profesores a domicilio). El gasto en música es discrecional y compite contra otras actividades extraescolares.</li>
+            <li><strong>Bajos costos de cambio:</strong> Si los padres perciben desorden administrativo, impuntualidad, cobros poco transparentes o falta de avance evidente en el joven, cancelan o cambian de academia sin ninguna penalización.</li>
+            <li><strong>Expectativas de la familia contemporánea:</strong> Quieren ver resultados tangibles y sentirse parte del proceso: saber qué aprendió su hijo cada mes, verlo feliz y disfrutarlo tocar en un escenario con seguridad.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Estrategia de Respuesta para Mayté</strong>
+            <p><strong>Diseñar retención y valor continuo.</strong> Vender programas trimestrales cerrados (no horas sueltas que se suspenden a mitad de mes). Enviar reportes breves de progreso y crear comunidad para que el joven no quiera salir de la escuela.</p>
+          </div>
+        `
+      },
+      sustitutos: {
+        title: "03. Amenaza de Productos Sustitutos <span>· Presión Media-Alta</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Aplicaciones digitales interactivas:</strong> Simply Piano, Yousician, Duolingo Music y Synthesia ofrecen aprendizaje gamificado, retroalimentación inmediata en pantalla y suscripciones muy económicas disponibles las 24 horas del día.</li>
+            <li><strong>Videos y tutoriales gratuitos en YouTube:</strong> Miles de cursos grabados permiten a los jóvenes aprender canciones populares paso a paso sin pagar un solo peso.</li>
+            <li><strong>Las limitaciones insalvables de los sustitutos:</strong>
+              <br>• Ninguna app corrige la postura de manos, respiración o tensión muscular, provocando vicios técnicos difíciles de quitar.
+              <br>• Generan alta deserción por falta de motivación y compromiso humano.
+              <br>• No pueden replicar la experiencia de tocar en ensamble ni la emoción de pararse en un escenario real frente a amigos y familia.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Estrategia de Respuesta para Mayté</strong>
+            <p><strong>Vender lo que la pantalla jamás podrá dar.</strong> Usar las apps como aliadas de práctica en casa, pero centrar la propuesta de valor en el vínculo humano, la corrección fina, el ensamble grupal y el recital en vivo.</p>
+          </div>
+        `
+      },
+      entrantes: {
+        title: "04. Amenaza de Nuevos Entrantes <span>· Presión Media-Alta</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Barreras casi nulas para profesores individuales:</strong> Cualquier estudiante de música o ejecutante puede publicar su perfil en Superprof, redes sociales o dar clases desde su recámara con nula inversión inicial.</li>
+            <li><strong>Barreras moderadas a altas para academias formales:</strong> Abrir un centro con instalaciones físicas, buena acústica, instrumentos de calidad, marca respetada y permisos municipales sí requiere una inversión de capital considerable.</li>
+            <li><strong>Riesgo de informalidad:</strong> La proliferación de opciones informales satura los grupos de Facebook y chats de colonias con ofertas de bajo costo que confunden al comprador indeciso.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Estrategia de Respuesta para Mayté</strong>
+            <p><strong>Construir solidez de marca desde el inicio.</strong> Pasar de ser 'Mayté la profesora' a 'Mayté Escuela de Música': canal de WhatsApp Business profesional, ficha de inscripción, reglamento transparente y recitales con identidad propia.</p>
+          </div>
+        `
+      },
+      proveedores: {
+        title: "05. Poder de Negociación de los Proveedores (Docentes) <span>· Presión Media</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>Escasez de talento docente pedagógico:</strong> En Monterrey abundan buenos músicos ejecutantes, pero escasean profesionales que tengan verdadera paciencia, metodología estructurada y pedagogía para conectar con jóvenes.</li>
+            <li><strong>Dependencia de docentes estrella:</strong> En academias tradicionales, cuando un profesor querido se marcha, se lleva consigo a los alumnos porque el método pertenecía al maestro y no a la escuela.</li>
+            <li><strong>Proveedores de espacio e instrumentos:</strong> La renta de foros y auditorios para eventos culturales por horas es flexible y competitiva en la ciudad, permitiendo realizar presentaciones sin comprometer rentas mensuales fijas.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Estrategia de Respuesta para Mayté</strong>
+            <p><strong>Estandarizar el 'Método Mayté' en manuales y rúbricas.</strong> Cuando el método está por escrito, la calidad pertenece a la escuela. Mayté podrá capacitar y supervisar a nuevos docentes asegurando que el alumno siempre reciba la misma excelencia.</p>
+          </div>
+        `
+      },
+      centro: {
+        title: "Conclusiones Generales del Análisis Porter <span>· El Veredicto Estratégico</span>",
+        html: `
+          <ul class="detail-list">
+            <li><strong>El sector premia la diferenciación, no el volumen:</strong> Intentar ser una academia 'para todos los públicos' y competir por cobrar barato es el camino directo al agotamiento y la falta de margen.</li>
+            <li><strong>La mayor defensa frente a las 5 presiones es la especialización:</strong> Posicionarse como una <em>Academia Boutique enfocada en jóvenes</em> neutraliza a las apps frías, a los profesores informales sin rumbo y a las franquicias caras.</li>
+            <li><strong>El modelo 'Asset-Light' (Ligero de costos fijos):</strong> No comprometer contratos forzosos de renta comercial hasta consolidar una matrícula recurrente de al menos 30 alumnos de pago trimestral. Los recitales deben realizarse en foros rentados por evento.</li>
+          </ul>
+          <div class="modal-action-box">
+            <strong>Decisión Central de Negocio</strong>
+            <p>Vender una <strong>experiencia de avance, ensamble y escenario</strong> con paquetes trimestrales, apoyada en herramientas digitales simples para blindar el tiempo y la energía de Mayté.</p>
+          </div>
+        `
+      }
+    };
+
+    // Attach click events to Porter Force nodes
+    document.querySelectorAll('.force-node').forEach(node => {
+      node.addEventListener('click', () => {
+        const forceKey = node.getAttribute('data-force');
+        const data = porterExhaustiveData[forceKey];
+        if (data) openModal(data.title, data.html);
+      });
+    });
+
+    // Attach click event to Porter Center button
+    document.getElementById('centerBtn').addEventListener('click', () => {
+      const data = porterExhaustiveData['centro'];
+      if (data) openModal(data.title, data.html);
+    });
+
+    // Initialize nav
+    updateNav();
+  </script>
+</body>
+</html>
