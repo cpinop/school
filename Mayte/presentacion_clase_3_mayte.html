@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 3 · Estructura de Costos, Misión, Visión y Valores — Escuela de Música Mayte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       VARIABLES DE COLOR Y TEMAS (MODO OSCURO Y MODO CLARO)
+       ========================================================================== */
+    :root {
+      --transition-theme: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --font-logo: 'Allura', cursive;
+    }
+
+    /* MODO OSCURO (Por defecto): Fondos en Burdeos Oscuro y Negro | Detalles en Crema y Oro Viejo */
+    [data-theme="dark"] {
+      --bg-gradient: radial-gradient(circle at 50% 30%, #2a071a 0%, #17040e 55%, #0b0106 100%);
+      --bg-solid: #12030b;
+      --card-bg: rgba(43, 11, 28, 0.82);
+      --card-bg-solid: #260818;
+      --card-border: rgba(200, 162, 81, 0.35);
+      --card-border-hover: rgba(230, 200, 122, 0.85);
+      --text-main: #faf4ea;          /* Crema */
+      --text-muted: #d9cdbe;         /* Crema suave */
+      --text-highlight: #e6c87a;     /* Oro viejo luminoso */
+      --accent-gold: #c8a251;        /* Oro viejo clásico */
+      --accent-gold-dark: #916f31;
+      --accent-bordeaux: #44132c;
+      --nav-bg: rgba(23, 4, 14, 0.90);
+      --shadow-soft: rgba(0, 0, 0, 0.55);
+      --pill-bg: rgba(200, 162, 81, 0.14);
+      --pill-border: rgba(200, 162, 81, 0.35);
+      --example-box: rgba(68, 19, 44, 0.55);
+      --example-border: rgba(200, 162, 81, 0.4);
+    }
+
+    /* MODO CLARO: Fondos en Crema y Oro Viejo | Detalles en Negro y Burdeos Oscuro */
+    [data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 50% 30%, #fffbf4 0%, #f5efe2 60%, #e8ddc9 100%);
+      --bg-solid: #f7f2e8;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-bg-solid: #fdfaf5;
+      --card-border: rgba(101, 31, 50, 0.28);
+      --card-border-hover: rgba(101, 31, 50, 0.85);
+      --text-main: #191616;          /* Negro suave / carbón */
+      --text-muted: #4a4341;         /* Tono carbón medio */
+      --text-highlight: #651f32;     /* Burdeos elegante */
+      --accent-gold: #9e7830;        /* Oro viejo profundo */
+      --accent-gold-dark: #7a5c20;
+      --accent-bordeaux: #651f32;    /* Burdeos */
+      --nav-bg: rgba(247, 242, 232, 0.94);
+      --shadow-soft: rgba(101, 31, 50, 0.12);
+      --pill-bg: rgba(101, 31, 50, 0.08);
+      --pill-border: rgba(101, 31, 50, 0.25);
+      --example-box: rgba(245, 239, 226, 0.95);
+      --example-border: rgba(101, 31, 50, 0.35);
+    }
+
+    /* ==========================================================================
+       RESET Y ESTRUCTURA GENERAL FULLSCREEN (SIN SCROLL)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-gradient);
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      transition: var(--transition-theme);
+    }
+
+    .deck-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 48px 100px 48px;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.97) translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    .slide-inner {
+      max-width: 1140px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-height: 84vh;
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍAS Y ENCABEZADOS
+       ========================================================================== */
+    .eyebrow {
+      font-size: clamp(11px, 0.85vw, 13px);
+      font-weight: 700;
+      color: var(--text-highlight);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      content: "✦";
+      font-size: 10px;
+      opacity: 0.8;
+      color: var(--accent-gold);
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 4vw, 58px);
+      margin-bottom: 14px;
+    }
+
+    h1 em, h2 em {
+      font-style: italic;
+      color: var(--text-highlight);
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: clamp(26px, 2.3vw, 36px);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: clamp(13px, 1.05vw, 16px);
+      color: var(--text-muted);
+      max-width: 820px;
+      line-height: 1.5;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       BRANDING FIJO (ABAJO A LA IZQUIERDA): CONSTANZA VALENTINA
+       ========================================================================== */
+    .branding {
+      position: fixed;
+      bottom: 22px;
+      left: 32px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+      transition: var(--transition-theme);
+    }
+
+    .branding .logo-script {
+      font-family: var(--font-logo);
+      font-size: 34px;
+      line-height: 0.95;
+      color: var(--text-highlight);
+      text-shadow: 0 2px 8px var(--shadow-soft);
+      letter-spacing: 0.5px;
+    }
+
+    .branding .tagline {
+      font-size: 8px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-top: 4px;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       BARRA DE CONTROLES FIJA (ABAJO A LA DERECHA)
+       ========================================================================== */
+    .nav-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 32px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--nav-bg);
+      padding: 7px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px var(--shadow-soft);
+      transition: var(--transition-theme);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--text-main);
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn.icon-only {
+      width: 38px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 15px;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--accent-gold);
+      color: #12030b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(200, 162, 81, 0.4);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: var(--card-border);
+    }
+
+    .slide-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-highlight);
+      letter-spacing: 1px;
+      padding: 0 8px;
+      min-width: 86px;
+      text-align: center;
+    }
+
+    .theme-toggle-btn {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-highlight);
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--accent-gold);
+      color: #12030b;
+    }
+
+    /* ==========================================================================
+       GRIDS Y TARJETAS REUTILIZABLES
+       ========================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 18px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px var(--shadow-soft);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-3px);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-highlight);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.2vw, 19px);
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .card p {
+      font-size: clamp(11.5px, 0.9vw, 13px);
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 46px 54px;
+      max-width: 880px;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 45px var(--shadow-soft);
+      text-align: center;
+    }
+
+    .quote-box {
+      margin-top: 14px;
+      padding: 10px 18px;
+      border-left: 3px solid var(--accent-gold);
+      background: var(--pill-bg);
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+      font-size: clamp(11.5px, 0.9vw, 13px);
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    .example-card {
+      background: var(--example-box);
+      border: 1px solid var(--example-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 6px 20px var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .example-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-highlight);
+      background: var(--pill-bg);
+      padding: 3px 8px;
+      border-radius: 12px;
+      align-self: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .example-text {
+      font-family: var(--font-serif);
+      font-size: clamp(12.5px, 0.95vw, 14.5px);
+      color: var(--text-main);
+      line-height: 1.5;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .example-why {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--card-border);
+      padding-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* Tabla y Números de Costos Ficticios en USD */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(11px, 0.85vw, 12.5px);
+    }
+
+    .calc-table th {
+      color: var(--text-highlight);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--accent-gold);
+    }
+
+    .calc-table td {
+      padding: 6px 8px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--pill-border);
+    }
+
+    .calc-table tr.total-row td {
+      color: var(--text-highlight);
+      font-weight: 700;
+      font-size: 13px;
+      border-top: 2px solid var(--accent-gold);
+      border-bottom: none;
+    }
+
+    .level-badge-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .level-badge-box:hover {
+      border-color: var(--card-border-hover);
+      transform: translateX(4px);
+    }
+
+    .level-badge-box h4 {
+      font-size: 13px;
+      color: var(--text-highlight);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .level-badge-box p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Bibliografía APA */
+    .apa-list {
+      list-style: none;
+      text-align: left;
+      max-width: 960px;
+      width: 100%;
+      font-size: clamp(11px, 0.88vw, 12.5px);
+      line-height: 1.55;
+    }
+
+    .apa-list li {
+      margin-bottom: 12px;
+      padding-left: 28px;
+      text-indent: -28px;
+      color: var(--text-muted);
+    }
+
+    .apa-list strong {
+      color: var(--text-highlight);
+      font-weight: 600;
+    }
+
+    .highlight-box {
+      background: var(--pill-bg);
+      border: 1px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Tarjetas de preguntas directas */
+    .question-card-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 22px 28px;
+      text-align: center;
+      box-shadow: 0 8px 24px var(--shadow-soft);
+      transition: all 0.3s ease;
+    }
+
+    .question-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-2px);
+    }
+
+    .question-card h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.1vw, 29px);
+      color: var(--text-highlight);
+      font-weight: 600;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BRANDING FIJO ABAJO A LA IZQUIERDA -->
+  <div class="branding">
+    <span class="logo-script">Constanza Valentina</span>
+    <span class="tagline">Control de Gestión · Estrategia</span>
+  </div>
+
+  <!-- BARRA DE CONTROLES FIJA ABAJO A LA DERECHA -->
+  <div class="nav-controls">
+    <button class="nav-btn icon-only" id="homeBtn" title="Ir a la portada (Inicio)">⌂</button>
+    <button class="nav-btn" id="prevBtn" title="Lámina anterior">← Anterior</button>
+    <span class="slide-counter" id="slideCounter">01 / 15</span>
+    <button class="nav-btn" id="nextBtn" title="Lámina siguiente">Siguiente →</button>
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="Alternar entre modo claro y modo oscuro">
+      <span id="themeIcon">🌓</span> <span id="themeLabel">Modo Claro</span>
+    </button>
+  </div>
+
+  <!-- CONTENEDOR DE LÁMINAS -->
+  <div class="deck-container">
+
+    <!-- ====================================================================
+         LÁMINA 1: PORTADA Y BIENVENIDA A MAYTE (LIMPIA Y CENTRADA)
+         ==================================================================== -->
+    <section class="slide active" id="slide-1">
+      <div class="slide-inner">
+        <div class="hero-card" style="padding: 56px 60px;">
+          <p class="eyebrow">Clase 3 · Sesión de 50 minutos</p>
+          <h1 style="font-size: clamp(42px, 4.4vw, 64px); margin-bottom: 18px;">
+            ¡Bienvenida <em>Mayte</em>!
+          </h1>
+          <p class="subtitle" style="font-size: clamp(17px, 1.4vw, 22px); max-width: 740px; margin: 0 auto; line-height: 1.5; color: var(--text-main);">
+            Estructura Básica de Costos & El Alma de tu Escuela:<br>
+            <em style="color: var(--text-highlight);">Misión, Visión y Valores</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 2: ESPACIO DE DUDAS (SENCILLO, DIRECTO Y CENTRADO)
+         ==================================================================== -->
+    <section class="slide" id="slide-2">
+      <div class="slide-inner">
+        <div class="hero-card" style="padding: 60px 48px; max-width: 840px;">
+          <p class="eyebrow">Apertura y Diálogo</p>
+          <h2 style="font-size: clamp(30px, 3.2vw, 46px); margin-top: 14px; line-height: 1.3;">
+            ¿Dudas que quedaron pendientes de la <em>clase anterior</em>?
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 3: DEFINICIÓN DE COSTOS FIJOS
+         ==================================================================== -->
+    <section class="slide" id="slide-3">
+      <div class="slide-inner">
+        <p class="eyebrow">Estructura Financiera Básica · Concepto 1</p>
+        <h2>¿Qué es un <em>Costo Fijo</em>?</h2>
+        <p class="subtitle">
+          Es aquel gasto que la escuela debe pagar <strong>sí o sí cada mes</strong>, con total independencia de si tienes 1 alumno, 20 alumnos o si estás en periodo de vacaciones escolares.
+        </p>
+
+        <div class="grid-4">
+          <div class="card">
+            <span class="card-badge">01 · Espacio</span>
+            <h3>Arriendo / Renta</h3>
+            <p>El alquiler del local o estudio. El dueño no te cobrará menos si un mes tuviste menos clases.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">02 · Servicios</span>
+            <h3>Luz, Agua, Gas, Net</h3>
+            <p>Servicios básicos del espacio. En Monterrey, la luz del aire acondicionado en verano es sagrada.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">03 · Digital</span>
+            <h3>Software & WhatsApp</h3>
+            <p>Cuotas mensuales de plataformas, dominio web, WhatsApp Business o sistema de agenda.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">04 · Sustento</span>
+            <h3>Honorario Base Mayte</h3>
+            <p>El retiro mínimo de vida indispensable para que tú puedas dedicarte a la academia sin asfixiarte.</p>
+          </div>
+        </div>
+
+        <div class="quote-box" style="max-width: 820px;">
+          «El costo fijo es el precio de mantener las puertas abiertas. No sabe cuántos alumnos tienes: vence y cobra puntualmente cada mes.»
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 4: DEFINICIÓN DE COSTOS VARIABLES
+         ==================================================================== -->
+    <section class="slide" id="slide-4">
+      <div class="slide-inner">
+        <p class="eyebrow">Estructura Financiera Básica · Concepto 2</p>
+        <h2>¿Qué es un <em>Costo Variable</em>?</h2>
+        <p class="subtitle">
+          Es aquel gasto que <strong>únicamente se genera cuando se imparte una clase o cuando entra un nuevo alumno</strong>. Si no hay alumnos, este costo es exactamente cero.
+        </p>
+
+        <div class="grid-4">
+          <div class="card">
+            <span class="card-badge">01 · Alumno</span>
+            <h3>Material Didáctico</h3>
+            <p>Libros de partituras, cuadernos de solfeo y carpetas impresas que se entregan a cada estudiante.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">02 · Evento</span>
+            <h3>Gastos de Recital</h3>
+            <p>Renta por horas del teatro o foro, diplomas, gafetes y refrigerio por cada alumno que se presenta.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">03 · Equipo</span>
+            <h3>Docentes por Hora</h3>
+            <p>El pago a un profesor colaborador que cobra exclusivamente por cada hora de clase impartida.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">04 · Cobro</span>
+            <h3>Comisiones de Pago</h3>
+            <p>La comisión porcentual (terminal bancaria o pasarela digital) que solo se descuenta si hay cobro.</p>
+          </div>
+        </div>
+
+        <div class="quote-box" style="max-width: 820px;">
+          «A mayor cantidad de alumnos, mayor costo variable total; pero a cero alumnos, cero costo variable.»
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 5: LOS 3 NIVELES DE OPERACIÓN
+         ==================================================================== -->
+    <section class="slide" id="slide-5">
+      <div class="slide-inner">
+        <p class="eyebrow">Salud Financiera & Control · Pirámide de Cobertura</p>
+        <h2>Los 3 Niveles en que Puede Operar tu <em>Escuela</em></h2>
+        <p class="subtitle">
+          No todos los meses son iguales. Comprender estos tres niveles te dará serenidad para sortear épocas difíciles y proyectar momentos de bonanza.
+        </p>
+
+        <div class="grid-3">
+          <!-- Nivel 1 -->
+          <div class="card" style="border-top: 4px solid var(--accent-gold);">
+            <span class="card-badge">Nivel 1 · Flotación</span>
+            <h3>Supervivencia (Solo Costos Fijos)</h3>
+            <p style="margin-bottom: 10px;"><strong>¿Qué cubre?</strong> Arriendo, servicios, internet y tu sustento mínimo básico.</p>
+            <p><strong>El valor de este nivel:</strong> En meses de vacaciones o bajas temporales, si cubres tus fijos, <em>la escuela aguanta sin endeudarse ni quebrar</em>.</p>
+          </div>
+
+          <!-- Nivel 2 -->
+          <div class="card" style="border-top: 4px solid var(--text-highlight);">
+            <span class="card-badge">Nivel 2 · Equilibrio</span>
+            <h3>Punto de Equilibrio (Fijos + Variables)</h3>
+            <p style="margin-bottom: 10px;"><strong>¿Qué cubre?</strong> La totalidad de los costos fijos más todos los insumos, materiales y horas de clase del mes.</p>
+            <p><strong>El valor de este nivel:</strong> Operación neutra. Ni se gana ni se pierde; la academia funciona de manera autónoma y sostenible.</p>
+          </div>
+
+          <!-- Nivel 3 -->
+          <div class="card" style="border-top: 4px solid var(--accent-gold-dark);">
+            <span class="card-badge">Nivel 3 · Prosperidad</span>
+            <h3>Salud Plena (Fijos + Var. + Ganancia)</h3>
+            <p style="margin-bottom: 10px;"><strong>¿Qué cubre?</strong> Toda la operación, un sueldo digno como directora y un margen de utilidad neta.</p>
+            <p><strong>El valor de este nivel:</strong> Permite reinvertir en mejores instrumentos, ahorrar para un fondo de reserva y abrir una nueva sede.</p>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="max-width: 820px;">
+          <span style="font-size: 18px; color: var(--accent-gold);">🛡️</span>
+          <span><strong>Regla de Oro para Mayte:</strong> Lo que tienes que asegurar sí o sí en todo momento es cubrir los costos fijos. Si los aseguras, tu escuela resiste cualquier bache.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 6: EJEMPLO NUMÉRICO DE COSTOS EN DÓLARES (USD)
+         ==================================================================== -->
+    <section class="slide" id="slide-6">
+      <div class="slide-inner">
+        <p class="eyebrow">Simulación Práctica · Cifras Ficticias en Dólares (USD)</p>
+        <h2>Ejemplo Ilustrativo: <em>Estudio 'Armonía'</em></h2>
+        <p class="subtitle">
+          Veamos un ejemplo con números sencillos en dólares para que después puedas calcular tus cifras reales con total claridad:
+        </p>
+
+        <div class="calc-layout">
+          <!-- Columna Izquierda: Detalle de Costos Fijos -->
+          <div class="card">
+            <span class="card-badge">Presupuesto Mensual Estimado (USD)</span>
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th>Concepto (Ficticio)</th>
+                  <th style="text-align: right;">Monto Mensual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Renta de estudio musical</td>
+                  <td style="text-align: right;">$450 USD</td>
+                </tr>
+                <tr>
+                  <td>Luz (Aire Acondicionado)</td>
+                  <td style="text-align: right;">$120 USD</td>
+                </tr>
+                <tr>
+                  <td>Agua y Gas</td>
+                  <td style="text-align: right;">$30 USD</td>
+                </tr>
+                <tr>
+                  <td>Internet fibra óptica + Celular</td>
+                  <td style="text-align: right;">$50 USD</td>
+                </tr>
+                <tr>
+                  <td>WhatsApp Business & Plataformas</td>
+                  <td style="text-align: right;">$30 USD</td>
+                </tr>
+                <tr>
+                  <td>Retiro base mínimo de subsistencia</td>
+                  <td style="text-align: right;">$600 USD</td>
+                </tr>
+                <tr class="total-row">
+                  <td>TOTAL COSTOS FIJOS (Mes):</td>
+                  <td style="text-align: right;">$1,280 USD</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+              * Colegiatura promedio: $120 USD/mes por alumno · Costo variable: $20 USD (material y recital). Margen neto por alumno: $100 USD.
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Los 3 Niveles en Acción -->
+          <div style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="level-badge-box">
+              <h4><span>Nivel 1: Supervivencia</span> <strong>11 Alumnos</strong></h4>
+              <p>Con 11 alumnos ($1,320 USD brutos) pagas renta, luz, gas, internet y tu retiro básico. <em>El negocio resiste y no genera deuda.</em></p>
+            </div>
+
+            <div class="level-badge-box">
+              <h4><span>Nivel 2: Punto de Equilibrio</span> <strong>13 Alumnos</strong></h4>
+              <p>Cubre los $1,280 fijos + los $260 de materiales y recitales de todos los alumnos. <em>Operación perfectamente balanceada.</em></p>
+            </div>
+
+            <div class="level-badge-box">
+              <h4><span>Nivel 3: Plena Ganancia</span> <strong>21 Alumnos</strong></h4>
+              <p>Cubre toda la operación y deja <strong>+$800 USD de ganancia neta</strong> para reinversión en instrumentos y ahorro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 7: REFLEXIÓN DE COSTOS (PREGUNTAS DIRECTAS)
+         ==================================================================== -->
+    <section class="slide" id="slide-7">
+      <div class="slide-inner">
+        <div class="hero-card" style="padding: 50px 48px; max-width: 860px;">
+          <p class="eyebrow">Momento de Diagnóstico y Reflexión</p>
+          <h2 style="font-size: clamp(28px, 2.8vw, 42px); margin-bottom: 24px;">
+            Aterrizando los números de tu <em>escuela</em>
+          </h2>
+
+          <div class="question-card-row">
+            <div class="question-card">
+              <h3>¿Conoces tus costos fijos?</h3>
+            </div>
+            <div class="question-card">
+              <h3>¿Conoces tus costos variables?</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 8: DEFINICIÓN DE MISIÓN
+         ==================================================================== -->
+    <section class="slide" id="slide-8">
+      <div class="slide-inner">
+        <p class="eyebrow">Marco de Control de Gestión · Robert Simons (1995)</p>
+        <h2>¿Qué es la <em>Misión</em>?</h2>
+        <p class="subtitle">
+          Es la razón de ser permanente de la escuela. En control de gestión forma parte del <strong>Sistema de Creencias</strong>: alinea las decisiones del equipo cuando Mayte no está físicamente en el aula.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-badge">Elemento 01</span>
+            <h3>Propósito Transformador</h3>
+            <p>¿Qué cambio real generamos en el alumno? No es «vender horas de música», sino desarrollar confianza, disciplina y autoexpresión.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Elemento 02</span>
+            <h3>Público y Alcance</h3>
+            <p>¿A quién servimos con maestría y dedicación? Niños, adolescentes y jóvenes del área metropolitana de Monterrey.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Elemento 03</span>
+            <h3>Propuesta Diferencial</h3>
+            <p>¿Cómo lo logramos de forma única? Método propio estructurado, ensamble colectivo y presentación en escenarios reales.</p>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="max-width: 820px;">
+          <span><strong>Fórmula Guía para Mayte:</strong> «Existimos para inspirar a [público] a lograr [transformación personal] mediante [nuestro método y escenario].»</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 9: TRES EJEMPLOS DE MISIÓN
+         ==================================================================== -->
+    <section class="slide" id="slide-9">
+      <div class="slide-inner">
+        <p class="eyebrow">Inspiración Práctica para Mayte</p>
+        <h2>3 Ejemplos de <em>Misión</em></h2>
+        <p class="subtitle">
+          Si te quedas en blanco, apóyate en estos tres enfoques diseñados a la medida de tu escuela de música:
+        </p>
+
+        <div class="grid-3">
+          <!-- Ejemplo 1 -->
+          <div class="example-card">
+            <div>
+              <span class="example-tag">Enfoque 1 · Seguridad y Escenario</span>
+              <div class="example-text">
+                «Formar a niños y jóvenes en el arte de la música a través de un método cercano y estimulante, impulsando su seguridad personal y su capacidad de expresarse con confianza en el escenario.»
+              </div>
+            </div>
+            <div class="example-why">
+              ✦ <strong>Por qué funciona:</strong> Vincula el aprendizaje técnico con la autoexpresión y la pérdida del miedo escénico.
+            </div>
+          </div>
+
+          <!-- Ejemplo 2 -->
+          <div class="example-card">
+            <div>
+              <span class="example-tag">Enfoque 2 · Comunidad y Ensamble</span>
+              <div class="example-text">
+                «Desarrollar el talento musical de la juventud de Monterrey mediante una educación viva y colaborativa, donde cada estudiante descubre su voz y vive la emoción de tocar en comunidad.»
+              </div>
+            </div>
+            <div class="example-why">
+              ✦ <strong>Por qué funciona:</strong> Enfatiza la pertenencia colectiva, diferenciándote de las apps frías o tutoriales de internet.
+            </div>
+          </div>
+
+          <!-- Ejemplo 3 -->
+          <div class="example-card">
+            <div>
+              <span class="example-tag">Enfoque 3 · Método y Progreso</span>
+              <div class="example-text">
+                «Guiar a niños y jóvenes en el dominio integral de su instrumento combinando rigor pedagógico, empatía y metas trimestrales visibles que celebran el talento único de cada alumno.»
+              </div>
+            </div>
+            <div class="example-why">
+              ✦ <strong>Por qué funciona:</strong> Habla directamente a los padres que valoran ver avances tangibles cada trimestre.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 10: DEFINICIÓN DE VISIÓN
+         ==================================================================== -->
+    <section class="slide" id="slide-10">
+      <div class="slide-inner">
+        <p class="eyebrow">Dirección Estratégica · Collins & Porras (1996)</p>
+        <h2>¿Qué es la <em>Visión</em>?</h2>
+        <p class="subtitle">
+          Es la imagen clara, inspiradora y alcanzable del <strong>futuro que la escuela construirá en los próximos 3 a 5 años</strong>. Es la estrella polar que guía hacia dónde crecer.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-badge">Elemento 01</span>
+            <h3>Horizonte de Tiempo</h3>
+            <p>Debe proyectarse a un plazo definido (ejemplo: 2029 - 2030) para no quedarse en un deseo vago o abstracto.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Elemento 02</span>
+            <h3>Hito Concreto y Tangible</h3>
+            <p>Metas observables: sede física con salas acústicas, número de alumnos constantes, recitales anuales en foros reconocidos.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Elemento 03</span>
+            <h3>Reputación Deseada</h3>
+            <p>Cómo queremos ser reconocidos en Monterrey: ¿la academia boutique de mayor calidez y excelencia formativa?</p>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="max-width: 820px;">
+          <span><strong>Diferencia clave:</strong> La <em>Misión</em> es lo que somos y hacemos <strong>hoy</strong>; la <em>Visión</em> es el lugar al que queremos llegar <strong>mañana</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 11: TRES EJEMPLOS DE VISIÓN
+         ==================================================================== -->
+    <section class="slide" id="slide-11">
+      <div class="slide-inner">
+        <p class="eyebrow">Proyección a Futuro · 2028 - 2030</p>
+        <h2>3 Ejemplos de <em>Visión</em></h2>
+        <p class="subtitle">
+          Tres formas distintas de proyectar el crecimiento de tu academia según el tamaño y la aspiración que decidas:
+        </p>
+
+        <div class="grid-3">
+          <!-- Ejemplo 1 -->
+          <div class="example-card">
+            <div>
+              <span class="example-tag">Visión A · Academia Boutique</span>
+              <div class="example-text">
+                «Para 2029, ser la academia boutique de música para jóvenes más valorada del área metropolitana de Monterrey, con una sede propia acondicionada acústicamente y 70 alumnos activos en formación.»
+              </div>
+            </div>
+            <div class="example-why">
+              ✦ <strong>Enfoque:</strong> Prioriza la excelencia boutique y la consolidación de un espacio físico rentable y cálido.
+            </div>
+          </div>
+
+          <!-- Ejemplo 2 -->
+          <div class="example-card">
+            <div>
+              <span class="example-tag">Visión B · Referente de Ensambles</span>
+              <div class="example-text">
+                «Para 2028, consolidarnos como la escuela líder en ensambles juveniles en Nuevo León, reconocida por sus recitales trimestrales en teatros culturales y una comunidad vibrante de alumnos y familias.»
+              </div>
+            </div>
+            <div class="example-why">
+              ✦ <strong>Enfoque:</strong> Pone el foco en el prestigio de los recitales y la experiencia comunitaria en el escenario.
+            </div>
+          </div>
+
+          <!-- Ejemplo 3 -->
+          <div class="example-card">
+            <div>
+              <span class="example-tag">Visión C · Método y Expansión</span>
+              <div class="example-text">
+                «Para 2030, ser un centro formativo de referencia con un equipo de 5 profesores certificados bajo el 'Método Mayte', formando a más de 120 jóvenes y preparando la apertura de una segunda sede.»
+              </div>
+            </div>
+            <div class="example-why">
+              ✦ <strong>Enfoque:</strong> Enfocado en el escalamiento docente y la delegación completa de la enseñanza.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 12: DEFINICIÓN DE VALORES
+         ==================================================================== -->
+    <section class="slide" id="slide-12">
+      <div class="slide-inner">
+        <p class="eyebrow">Cultura y Límites · Robert Simons & Collins</p>
+        <h2>¿Qué son los <em>Valores</em>?</h2>
+        <p class="subtitle">
+          Son los **principios no negociables** que definen cómo se actúa, cómo se enseña y cómo se toman decisiones en la escuela, especialmente cuando Mayte no está presente.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-badge">Elemento 01</span>
+            <h3>Auténticos e Innegociables</h3>
+            <p>Principios que Mayte defendería aun si le hicieran perder a un cliente no alineado o un docente con mala actitud.</p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Elemento 02</span>
+            <h3>Conductas Observables</h3>
+            <p>No son palabras abstractas («pasión», «calidad»). Deben responder a: <em>¿cómo se nota este valor en una clase de 4:00 pm?</em></p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Elemento 03</span>
+            <h3>Filtro de Selección</h3>
+            <p>Sirven como regla para contratar a futuros profesores colaboradores y para saber a qué familias aceptar con agrado.</p>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="max-width: 820px;">
+          <span><strong>Regla de oro de los Valores:</strong> Menos es más. Es preferible tener <strong>3 o 4 valores vivos</strong> que se cumplan a diario, que 10 palabras decorativas en un folleto.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 13: EJEMPLOS DE VALORES CON CONDUCTAS OBSERVABLES
+         ==================================================================== -->
+    <section class="slide" id="slide-13">
+      <div class="slide-inner">
+        <p class="eyebrow">De la Teoría a la Práctica en el Aula</p>
+        <h2>4 Ejemplos de <em>Valores</em> con Conductas Reales</h2>
+        <p class="subtitle">
+          Observa cómo cada valor se aterriza en una conducta clara para que tus futuros profesores sepan exactamente cómo actuar:
+        </p>
+
+        <div class="grid-4">
+          <div class="card">
+            <span class="card-badge">Valor 01</span>
+            <h3>Rigor con Calidez</h3>
+            <p style="margin-top: 6px;"><strong>Conducta observable:</strong></p>
+            <p style="font-style: italic; color: var(--text-main);">«Exigimos postura y afinación, pero nunca descalificamos el error: convertimos cada fallo en un momento de risa y aprendizaje.»</p>
+          </div>
+
+          <div class="card">
+            <span class="card-badge">Valor 02</span>
+            <h3>El Escenario como Aula</h3>
+            <p style="margin-top: 6px;"><strong>Conducta observable:</strong></p>
+            <p style="font-style: italic; color: var(--text-main);">«Todo alumno, sin importar su nivel o edad, tiene un lugar asegurado para presentarse ante público en cada recital trimestral.»</p>
+          </div>
+
+          <div class="card">
+            <span class="card-badge">Valor 03</span>
+            <h3>Alianza con la Familia</h3>
+            <p style="margin-top: 6px;"><strong>Conducta observable:</strong></p>
+            <p style="font-style: italic; color: var(--text-main);">«Compartimos reportes mensuales y videos de avance a los padres para que sean testigos y cómplices del progreso de sus hijos.»</p>
+          </div>
+
+          <div class="card">
+            <span class="card-badge">Valor 04</span>
+            <h3>Amor al Proceso</h3>
+            <p style="margin-top: 6px;"><strong>Conducta observable:</strong></p>
+            <p style="font-style: italic; color: var(--text-main);">«Celebramos la constancia del estudio diario en casa tanto como el virtuosismo del recital final.»</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 14: REFLEXIÓN DE IDENTIDAD (PREGUNTAS DIRECTAS)
+         ==================================================================== -->
+    <section class="slide" id="slide-14">
+      <div class="slide-inner">
+        <div class="hero-card" style="padding: 48px 48px; max-width: 860px;">
+          <p class="eyebrow">Momento de Identidad y Dirección</p>
+          <h2 style="font-size: clamp(28px, 2.8vw, 42px); margin-bottom: 22px;">
+            El ADN de tu propia <em>Escuela</em>
+          </h2>
+
+          <div class="question-card-row">
+            <div class="question-card">
+              <h3>¿Conoces tu misión?</h3>
+            </div>
+            <div class="question-card">
+              <h3>¿Conoces tu visión?</h3>
+            </div>
+            <div class="question-card">
+              <h3>¿Conoces tus valores?</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LÁMINA 15: BIBLIOGRAFÍA EN NORMAS APA 7.ª EDICIÓN
+         ==================================================================== -->
+    <section class="slide" id="slide-15">
+      <div class="slide-inner">
+        <p class="eyebrow">Fundamentación Teórica · Control de Gestión y Estrategia</p>
+        <h2>Referencias Bibliográficas <em>(Normas APA 7.ª ed.)</em></h2>
+        <p class="subtitle">
+          Marco conceptual de alto nivel que respalda la estructura de costos y los sistemas de dirección revisados en esta sesión:
+        </p>
+
+        <div class="card" style="padding: 24px 30px; max-width: 980px; width: 100%;">
+          <ul class="apa-list">
+            <li>
+              <strong>Anthony, R. N., & Govindarajan, V.</strong> (2008). <em>Sistemas de control de gestión</em> (12.ª ed.). McGraw-Hill Interamericana. [Fundamento para la planificación estratégica y estructura de centros de costos].
+            </li>
+            <li>
+              <strong>Collins, J. C., & Porras, J. I.</strong> (1996). Building your company’s vision. <em>Harvard Business Review</em>, 74(5), 65–77. [Metodología de ideología central: propósito nuclear, valores fundamentales y visión de futuro].
+            </li>
+            <li>
+              <strong>Davila, A., & Foster, G.</strong> (2007). Management control systems in early-stage startup companies. <em>The Accounting Review</em>, 82(4), 907–937. https://doi.org/10.2308/accr.2007.82.4.907 [Evidencia empírica sobre cómo el control formal impulsa el crecimiento en etapas tempranas].
+            </li>
+            <li>
+              <strong>Horngren, C. T., Datar, S. M., & Rajan, M. V.</strong> (2021). <em>Contabilidad de costos: Un enfoque gerencial</em> (16.ª ed.). Pearson Educación. [Comportamiento de costos fijos, costos variables y análisis del punto de equilibrio operativo].
+            </li>
+            <li>
+              <strong>Simons, R.</strong> (1995). <em>Levers of control: How managers use innovative control systems to drive strategic renewal</em>. Harvard Business School Press. [Marco de las Cuatro Palancas de Control: Sistemas de Creencias, Límites, Control Diagnóstico e Interactivo].
+            </li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 14px; font-size: 11.5px; color: var(--text-muted);">
+          ✦ Consultoría y Acompañamiento Estratégico · Constanza Valentina · Preply 2026
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- SCRIPT DE NAVEGACIÓN Y CAMBIO DE MODO CLARO / OSCURO -->
+  <script>
+    (function() {
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const homeBtn = document.getElementById('homeBtn');
+      const counter = document.getElementById('slideCounter');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const htmlEl = document.documentElement;
+
+      function updateSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+
+        slides.forEach((s, idx) => {
+          if (idx === currentIndex) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+
+        const padCurrent = String(currentIndex + 1).padStart(2, '0');
+        const padTotal = String(totalSlides).padStart(2, '0');
+        counter.textContent = `${padCurrent} / ${padTotal}`;
+
+        prevBtn.disabled = (currentIndex === 0);
+        nextBtn.disabled = (currentIndex === totalSlides - 1);
+      }
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          updateSlide(currentIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          updateSlide(currentIndex - 1);
+        }
+      }
+
+      function goHome() {
+        updateSlide(0);
+      }
+
+      function toggleTheme() {
+        const currentTheme = htmlEl.getAttribute('data-theme') || 'dark';
+        if (currentTheme === 'dark') {
+          htmlEl.setAttribute('data-theme', 'light');
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Modo Oscuro';
+        } else {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Modo Claro';
+        }
+      }
+
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      homeBtn.addEventListener('click', goHome);
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        } else if (e.key === 'Home') {
+          goHome();
+        } else if (e.key === 't' || e.key === 'T') {
+          toggleTheme();
+        }
+      });
+
+      updateSlide(0);
+    })();
+  </script>
+</body>
+</html>
