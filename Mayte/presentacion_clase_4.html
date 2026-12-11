@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 4: Estrategia de Crecimiento y Blindaje - Maite</title>
+  <!-- Google Fonts: Great Vibes (manuscrita logo), Cinzel (elegancia clásica) y Plus Jakarta Sans (lectura moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* VARIABLES DE TEMA (Burdeos, Negro, Crema y Oro Viejo) */
+    :root[data-theme="dark"] {
+      --bg-gradient: radial-gradient(circle at 50% 15%, #2a070c 0%, #160306 55%, #0a0102 100%);
+      --surface-card: rgba(48, 10, 16, 0.65);
+      --surface-card-hover: rgba(65, 14, 22, 0.85);
+      --border-color: rgba(212, 175, 55, 0.28);
+      --border-accent: rgba(212, 175, 55, 0.7);
+      --text-main: #fbf8f2;
+      --text-muted: #d9c8bc;
+      --gold: #d4af37;
+      --gold-light: #f5d77f;
+      --gold-dim: #997c28;
+      --burgundy-tag: #4d0e17;
+      --burgundy-text: #f5b0ba;
+      --badge-bg: rgba(212, 175, 55, 0.12);
+      --kpi-box: rgba(212, 175, 55, 0.1);
+      --kpi-border: rgba(212, 175, 55, 0.35);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --bar-bg: rgba(14, 2, 4, 0.85);
+    }
+
+    :root[data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 50% 15%, #fcfaf6 0%, #f4ece0 60%, #e9ddce 100%);
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-card-hover: #ffffff;
+      --border-color: rgba(92, 14, 25, 0.2);
+      --border-accent: rgba(138, 26, 42, 0.75);
+      --text-main: #240509;
+      --text-muted: #57333a;
+      --gold: #8c6a18;
+      --gold-light: #6e520f;
+      --gold-dim: #543f0b;
+      --burgundy-tag: #f2e2e5;
+      --burgundy-text: #6e0c19;
+      --badge-bg: rgba(110, 12, 25, 0.08);
+      --kpi-box: rgba(140, 106, 24, 0.09);
+      --kpi-border: rgba(140, 106, 24, 0.35);
+      --shadow: 0 14px 35px rgba(60, 10, 18, 0.1);
+      --bar-bg: rgba(247, 241, 233, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden; /* CERO SCROLLBAR */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* CONTENEDOR PRINCIPAL DE LÁMINAS */
+    .viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 45px 95px 45px;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      animation: fadeInSlide 0.35s ease-out forwards;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* TIPOGRAFÍAS Y CABECERAS */
+    h1, h2, h3 {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.5px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      background: var(--badge-bg);
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .slide-title {
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.15;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 850px;
+    }
+
+    /* GRID DE 3 COLUMNAS PARA CONTENIDO (BLINDAJE, QUÉ HACER, KPI) */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 0.9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-icon {
+      font-size: 1.3rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+    }
+
+    .card-body {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-body p {
+      margin: 0;
+    }
+
+    .card-body strong {
+      color: var(--gold);
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bullet-dot {
+      color: var(--gold);
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    /* CAJA ESPECIAL PARA KPI / INDICADOR */
+    .kpi-card {
+      background: var(--kpi-box);
+      border: 1px dashed var(--kpi-border);
+    }
+
+    .kpi-metric-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--surface-card);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin: 6px 0;
+      text-align: center;
+    }
+
+    .kpi-targets {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .target-green {
+      color: #38bdf8; /* Azul cyan elegante o verde suave */
+      font-weight: 600;
+    }
+    :root[data-theme="light"] .target-green {
+      color: #0369a1;
+    }
+
+    .target-red {
+      color: #fb7185;
+      font-weight: 600;
+    }
+    :root[data-theme="light"] .target-red {
+      color: #be123c;
+    }
+
+    /* ESTILOS DE LÁMINAS ESPECIALES */
+    /* 1. Bienvenida */
+    .welcome-container {
+      text-align: center;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      margin-bottom: 12px;
+      color: var(--gold);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .welcome-sub {
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .agenda-pill-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .agenda-pill {
+      background: var(--surface-card);
+      border: 1px solid var(--border-color);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .agenda-pill span {
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    /* 2. Diapositiva Misión, Visión, Valores */
+    .mvv-container {
+      text-align: center;
+      padding: 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      background: var(--surface-card);
+      box-shadow: var(--shadow);
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .mvv-title {
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      color: var(--gold);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .mvv-caption {
+      font-size: 1rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Portadilla de sección intermedia */
+    .section-cover {
+      text-align: center;
+      padding: 30px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-cover h2 {
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* BARRA DE NAVEGACIÓN PERMANENTE INFERIOR */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      height: 70px;
+      background: var(--bar-bg);
+      border-top: 1px solid var(--border-color);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 100;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 1px;
+      line-height: 1;
+      transform: translateY(-2px);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      background: var(--surface-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--gold);
+      color: #1a0407;
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      padding: 0 10px;
+      min-width: 75px;
+      text-align: center;
+    }
+
+    .btn-theme {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--gold);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-theme:hover {
+      background: var(--surface-card);
+      border-color: var(--gold);
+    }
+
+    /* Teclas de atajo hint */
+    .keyboard-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-left: 8px;
+      display: none;
+    }
+    @media(min-width: 900px) {
+      .keyboard-hint { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTENEDOR DE LÁMINAS -->
+  <main class="viewport">
+
+    <!-- LÁMINA 1: BIENVENIDA MAITE -->
+    <section class="slide active" id="slide-1">
+      <div class="welcome-container">
+        <span class="eyebrow">Clase 4 · Asesoramiento Estratégico</span>
+        <h1 class="welcome-title">Bienvenida Maite</h1>
+        <p class="welcome-sub">Hacia la creación de tu escuela de música independiente: blindaje operativo, preservación del método y crecimiento sostenible.</p>
+        
+        <div class="agenda-pill-row">
+          <div class="agenda-pill"><span>10 min</span> Misión, Visión y Valores</div>
+          <div class="agenda-pill"><span>35 min</span> Análisis de Riesgos & Blindaje</div>
+          <div class="agenda-pill"><span>5 min</span> Dudas y Próximos Pasos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 2: REVISIÓN MISIÓN, VISIÓN, VALORES (SOLO ESTE TEXTO) -->
+    <section class="slide" id="slide-2">
+      <div class="mvv-container">
+        <span class="eyebrow">Espacio de Presentación de Maite</span>
+        <h2 class="mvv-title">Revisamos la misión, visión, valores</h2>
+        <p class="mvv-caption">Tu turno: cuéntame tu propuesta</p>
+      </div>
+    </section>
+
+    <!-- LÁMINA 3: PORTADILLA RIESGOS ESPECÍFICOS DE MAITE -->
+    <section class="slide" id="slide-3">
+      <div class="section-cover">
+        <span class="eyebrow">Bloque Central · Parte 1</span>
+        <h2>Riesgos específicos de Maite</h2>
+        <p class="slide-subtitle" style="margin: 0 auto;">Cómo blindar tus 4 grandes preocupaciones: fuga de método docente, pérdida del rigor personalizado, exposición pública negativa y riesgo de costos al crecer.</p>
+      </div>
+    </section>
+
+    <!-- LÁMINA 4: RIESGO ESPECÍFICO 1 - FUGA DE PROFESORES Y COPIA DEL MÉTODO -->
+    <section class="slide" id="slide-4">
+      <span class="eyebrow">Riesgo Específico 1 · Talento Docente</span>
+      <h2 class="slide-title">Fuga de profesores y copia del método</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> Contratar profesores que aprendan tu metodología de enseñanza y luego se independicen o se lleven a los alumnos.</p>
+
+      <div class="risk-grid">
+        <!-- Col 1: Cómo Blindarse -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse (Disminuir Probabilidad)</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>El valor del "Trabajo Sucio":</strong> Absorberles todo lo que los músicos odian: cobrar a morosos, marketing, lidiar con cancelaciones e inversión en salas.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Incentivos escalonados:</strong> Bono trimestral si retienen al 85%+ de sus alumnos activos.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Cláusula de No Captación:</strong> Contrato con prohibición expresa de dar clases privadas directas a alumnos de la academia.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Si es que pasa -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Si pasa: Cómo hacerle frente</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>El método es un Ecosistema:</strong> Un profesor solo no puede replicar recitales en teatro, ensambles con otros instrumentos ni certificaciones.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Propiedad institucional:</strong> La relación, agenda y pagos pertenecen al canal oficial de la escuela, nunca al WhatsApp personal del docente.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: Indicador KPI -->
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Retención ante Cambio Docente:</strong> % de alumnos que continúan en la escuela si el profesor se va.</p>
+            <div class="kpi-metric-badge">% Alumnos que permanecen</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: > 80%</span>
+              <span class="target-red">✖ Alerta: < 60% (seguían al profesor, no a la academia)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 5: RIESGO ESPECÍFICO 2 - DESPERSONALIZACIÓN Y RIGOR -->
+    <section class="slide" id="slide-5">
+      <span class="eyebrow">Riesgo Específico 2 · Calidad Pedagógica</span>
+      <h2 class="slide-title">Despersonalización y pérdida del rigor</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> Que al crecer y delegar en terceros, se diluya el trato cercano y la excelencia pedagógica que hoy valoran tus alumnos de ti.</p>
+
+      <div class="risk-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse (Disminuir Probabilidad)</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Playbook del Profesor:</strong> Estructura fija de sesión (5 min acogida emocional, 15 min técnica, 20 min repertorio elegido por el alumno, 10 min metas).</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Bitácora Digital de 2 Minutos:</strong> Registro post-clase obligatorio: qué se vio, tarea y estado anímico del alumno.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Reunión pedagógica mensual:</strong> 45 min pagados de equipo para compartir casos complejos y alinear estándares.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Si pasa: Cómo hacerle frente</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Intervención Directa de la Dirección:</strong> Llamada cordial de la fundadora al apoderado o alumno para calibrar expectativas y ofrecer solución inmediata.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Reasignación suave:</strong> Protocolo rápido para cambiar al alumno de profesor sin fricción ni sensación de abandono.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Permanencia Promedio (LTV):</strong> Meses continuos que un alumno se mantiene pagando sus clases activas.</p>
+            <div class="kpi-metric-badge">Meses promedio por alumno</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: > 7 a 8 meses</span>
+              <span class="target-red">✖ Alerta: < 4 meses (abandono temprano por desconexión)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 6: RIESGO ESPECÍFICO 3 - OPINIÓN PÚBLICA NEGATIVA Y SABOTAJE -->
+    <section class="slide" id="slide-6">
+      <span class="eyebrow">Riesgo Específico 3 · Reputación de Marca</span>
+      <h2 class="slide-title">Opinión pública negativa y sabotaje</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> Mayor exposición que atraiga reseñas públicas malintencionadas o ataques de personas que no son alumnos para dañarte.</p>
+
+      <div class="risk-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse (Disminuir Probabilidad)</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Inundación Positiva:</strong> Recolectar sistemáticamente reseñas en "momentos cumbre" (post-concierto, canción dominada). 100 reseñas de 5★ diluyen 1 reseña falsa.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Testimonios en Video:</strong> Publicar en Instagram y web videos reales de padres y alumnos con rostro y nombre (credibilidad irrefutable).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Si pasa: Cómo hacerle frente</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Protocolo P.A.C.:</strong> Respuesta pública impecable aclarando que no figura en registros históricos e invitando cordialmente a canal privado.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Reporte de Spam / Falso:</strong> Denunciar formalmente en Google My Business por conflicto de interés y difamación.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Ritmo de Reseñas Verificadas:</strong> Entrada periódica de testimonios positivos espontáneos de alumnos reales.</p>
+            <div class="kpi-metric-badge">3 a 5 reseñas nuevas / mes</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: Promedio general > 4.8★</span>
+              <span class="target-red">✖ Alerta: 0 reseñas nuevas en 60 días</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 7: RIESGO ESPECÍFICO 4 - RIESGO DE COSTOS -->
+    <section class="slide" id="slide-7">
+      <span class="eyebrow">Riesgo Específico 4 · Finanzas de Crecimiento</span>
+      <h2 class="slide-title">Riesgo de costos y descalce financiero</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> Asumir costos fijos prematuros (arriendos sobredimensionados, horas de profesores no vendidas) que colapsen la caja.</p>
+
+      <div class="risk-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse (Disminuir Probabilidad)</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Crecimiento Modular:</strong> Subarrendar salas por bloque de horas antes de firmar arriendos comerciales a 3 años.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Estructura Semivariable:</strong> Pagar a profesores por hora/alumno activa, no sueldos fijos ciegos sin demanda.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Runway de Seguridad:</strong> Mantener en caja mínimo 3 meses de costos fijos intactos de colchón.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Si pasa: Cómo hacerle frente</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Freno de Expansión Inmediato:</strong> Congelar inversiones de equipamiento y concentrar el 100% del esfuerzo en llenar salas actuales.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Optimización de Bloques:</strong> Agrupar alumnos en franjas contiguas para reducir horas ociosas de salas y docentes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Ocupación de Capacidad de Sala:</strong> Porcentaje de horas disponibles de sala que están efectivamente vendidas.</p>
+            <div class="kpi-metric-badge">Horas vendidas / Horas totales</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: 70% – 85% de ocupación</span>
+              <span class="target-red">✖ Alerta: < 50% (salas vacías devorando dinero)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 8: PORTADILLA RIESGOS HABITUALES AL CRECER: MORIR DE ÉXITO -->
+    <section class="slide" id="slide-8">
+      <div class="section-cover">
+        <span class="eyebrow">Bloque Central · Parte 2</span>
+        <h2>Riesgos habituales al crecer: morir de éxito</h2>
+        <p class="slide-subtitle" style="margin: 0 auto;">Los 4 colapsos sistémicos universales que sufren las empresas de servicios cuando empiezan a escalar rápidamente.</p>
+      </div>
+    </section>
+
+    <!-- LÁMINA 9: RIESGO HABITUAL 1 - DESCALCE DE FLUJO DE CAJA -->
+    <section class="slide" id="slide-9">
+      <span class="eyebrow">Riesgo Habitual 1 · Liquidez</span>
+      <h2 class="slide-title">Descalce de flujo de caja (Cash Flow Squeeze)</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> Tener más alumnos que nunca pero no tener dinero en el banco para pagar arriendo o profesores porque los cobros se desfasan.</p>
+
+      <div class="risk-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Cobro por Adelantado Innegociable:</strong> Cobro automatizado entre el día 1 y 5 del mes; no se imparte clase sin pago registrado.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Política Estricta de Mora:</strong> Bloqueo automático de agendamiento si hay atrasos sin aviso previo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Qué hacer si pasa</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Inyección de Liquidez:</strong> Lanzar una promoción de matrícula semestral o anual con 10% de descuento por pago al contado anticipado.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Corte Preventivo:</strong> Renegociar fecha de pago de alquiler con el propietario antes del vencimiento.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Días Promedio de Cobro (DSO):</strong> Cuántos días tarda la escuela en percibir las mensualidades del mes.</p>
+            <div class="kpi-metric-badge">Días de retraso de cobro</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: 100% cobrado antes del día 5</span>
+              <span class="target-red">✖ Alerta: > 15% de alumnos morosos al día 10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 10: RIESGO HABITUAL 2 - CUELLO DE BOTELLA DEL FUNDADOR -->
+    <section class="slide" id="slide-10">
+      <span class="eyebrow">Riesgo Habitual 2 · Operaciones</span>
+      <h2 class="slide-title">Cuello de botella del fundador (Founder's Trap)</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> La fundadora sigue siendo secretaria, recepcionista, cobradora y árbitro de horarios, colapsando en estrés y tiempo.</p>
+
+      <div class="risk-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Sistematización Temprana:</strong> Automatizar recordatorios, links de pago y reprogramaciones con software de reservas.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Asistente Virtual / Coordinador:</strong> Delegar atención por WhatsApp en un perfil administrativo por horas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Qué hacer si pasa</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Auditoría de Tiempo Radical:</strong> La fundadora deja inmediatamente de impartir clases operativas de bajo margen para enfocarse solo en dirección.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Protocolos de Respuesta:</strong> Crear plantillas estandarizadas para las 10 preguntas repetitivas de padres y alumnos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Horas Semanales en Administración:</strong> Tiempo que la fundadora dedica a resolver trámites en vez de crecer.</p>
+            <div class="kpi-metric-badge">Horas operativas / semana</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: < 5 horas semanales</span>
+              <span class="target-red">✖ Alerta: > 15 horas (colapso inminente de la fundadora)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 11: RIESGO HABITUAL 3 - DILUCIÓN DE LA PROPUESTA DE VALOR -->
+    <section class="slide" id="slide-11">
+      <span class="eyebrow">Riesgo Habitual 3 · Propuesta de Valor</span>
+      <h2 class="slide-title">Dilución de la propuesta de valor</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> Perder la magia y la calidez que diferenciaban a la fundadora, convirtiéndose en una academia gris y genérica.</p>
+
+      <div class="risk-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Rituales Innegociables de la Academia:</strong> Conciertos temáticos, diplomas de avance, ensambles grupales y ambiente cálido.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Selección por Valores:</strong> Contratar profesores por vocación pedagógica y empatía, no solo por virtuosismo técnico.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Qué hacer si pasa</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Encuesta de Pulso Anónima:</strong> Consultar directamente a los alumnos qué extrañan de la academia y corregir de raíz.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Evento Comunitario Extraordinario:</strong> Organizar una jam session o convivencia para reencantar a la comunidad.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Net Promoter Score (NPS):</strong> Disposición de los alumnos a recomendar la escuela a un familiar o amigo.</p>
+            <div class="kpi-metric-badge">Escala -100 a +100 NPS</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: NPS > 70 puntos</span>
+              <span class="target-red">✖ Alerta: NPS < 45 puntos (desconexión de marca)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 12: RIESGO HABITUAL 4 - COMPLEJIDAD OPERATIVA Y COSTOS OCULTOS -->
+    <section class="slide" id="slide-12">
+      <span class="eyebrow">Riesgo Habitual 4 · Eficiencia</span>
+      <h2 class="slide-title">Complejidad operativa y costos ocultos</h2>
+      <p class="slide-subtitle"><strong>El Riesgo:</strong> La multiplicación geométrica de horarios cruzados, cancelaciones imprevistas y gastos hormiga que devoran el margen.</p>
+
+      <div class="risk-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">🛡️</span>
+            <span class="card-title">Cómo Blindarse</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Regla de Cancelación de 24 Horas:</strong> Clase no avisada con 24h de anticipación se cobra íntegra sin opción de recupero individual.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Recuperación Grupal:</strong> Una franja mensual de "Taller de Recuperación" en grupo para no quemar horas docentes 1 a 1.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Qué hacer si pasa</span>
+          </div>
+          <div class="card-body">
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Poda de Gastos Hormiga:</strong> Cancelar suscripciones duplicadas de software y auditar comisiones de pasarelas de cobro.</p>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-dot">▪</span>
+              <p><strong>Fijación de Horarios Bloque:</strong> Limitar la disponibilidad de clases a turnos contiguos específicos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <span class="card-title">Indicador de Monitoreo</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Tasa de Reprogramaciones:</strong> % de clases agendadas que sufren cambios o cancelaciones durante el mes.</p>
+            <div class="kpi-metric-badge">% Clases alteradas / mes</div>
+            <div class="kpi-targets">
+              <span class="target-green">✔ Saludable: < 8% de reprogramaciones</span>
+              <span class="target-red">✖ Alerta: > 20% (caos de coordinación de salas)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 13: CIERRE Y DUDAS -->
+    <section class="slide" id="slide-13">
+      <div class="welcome-container">
+        <span class="eyebrow">Cierre de Sesión · 5 Minutos</span>
+        <h2 class="welcome-title" style="font-size: clamp(2.5rem, 4.5vw, 4rem);">Dudas</h2>
+        <p class="welcome-sub">Espacio abierto para preguntas, reflexiones y comentarios de Maite.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA DE CONTROL INFERIOR PERMANENTE -->
+  <footer class="bottom-bar">
+    <!-- Logo en manuscrita abajo a la izquierda -->
+    <div class="logo-container">
+      <span class="logo-script">Constanza Valentina</span>
+    </div>
+
+    <!-- Controles de navegación y tema -->
+    <div class="nav-controls">
+      <button class="btn-nav" id="btn-home" title="Volver a la lámina inicial (Tecla Inicio / Home)">
+        ⏮ Inicio
+      </button>
+
+      <button class="btn-nav" id="btn-prev" title="Lámina anterior (Flecha Izquierda)">
+        ◀ Anterior
+      </button>
+
+      <div class="slide-counter" id="slide-counter">1 / 13</div>
+
+      <button class="btn-nav" id="btn-next" title="Lámina siguiente (Flecha Derecha / Espacio)">
+        Siguiente ▶
+      </button>
+
+      <!-- Botón cambio modo claro / oscuro -->
+      <button class="btn-theme" id="btn-theme" title="Alternar Modo Claro / Oscuro (Tecla T)">
+        🌓
+      </button>
+
+      <span class="keyboard-hint">⌨ [←] [→]</span>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE NAVEGACIÓN Y TEMA -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const counterEl = document.getElementById('slide-counter');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnHome = document.getElementById('btn-home');
+    const btnTheme = document.getElementById('btn-theme');
+
+    function updateSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+      
+      currentSlide = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+      });
+
+      counterEl.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      btnPrev.disabled = currentSlide === 0;
+      btnNext.disabled = currentSlide === totalSlides - 1;
+    }
+
+    // Eventos de botones
+    btnPrev.addEventListener('click', () => updateSlide(currentSlide - 1));
+    btnNext.addEventListener('click', () => updateSlide(currentSlide + 1));
+    btnHome.addEventListener('click', () => updateSlide(0));
+
+    // Navegación por teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        updateSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        updateSlide(0);
+      } else if (e.key === 't' || e.key === 'T') {
+        toggleTheme();
+      }
+    });
+
+    // Alternar modo claro / oscuro
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('cv_presentation_theme', newTheme);
+    }
+
+    btnTheme.addEventListener('click', toggleTheme);
+
+    // Recordar tema preferido
+    const savedTheme = localStorage.getItem('cv_presentation_theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+
+    // Inicializar
+    updateSlide(0);
+  </script>
+</body>
+</html>

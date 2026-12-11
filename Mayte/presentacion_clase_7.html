@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida, Mayté — Tres Sombreros, Un Solo Vínculo</title>
+
+  <!-- Tipografía Oficial: Plus Jakarta Sans y Great Vibes (Cursiva) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y TEMAS: MODO OSCURO (VINO TINTO SÓLIDO) Y MODO CLARO (CREMA PAPEL)
+       ========================================================================== */
+    :root[data-theme="dark"] {
+      --bg-main: #20040a;
+      --surface-card: #2c0810;
+      --surface-card-hover: #360b15;
+      --surface-inner: #190308;
+
+      --cream: #f5efe4;
+      --cream-light: #fdfaf5;
+      --cream-dim: #d9cdbe;
+      --cream-border: rgba(245, 239, 228, 0.22);
+      --cream-border-strong: rgba(245, 239, 228, 0.55);
+      --cream-badge: rgba(245, 239, 228, 0.10);
+
+      --gold-accent: #c8a251;
+      --gold-badge: rgba(200, 162, 81, 0.16);
+
+      --text-main: #fdfaf5;
+      --text-muted: #d9cdbe;
+      --text-soft: #a8968d;
+
+      --tag-bg: #4a0e1a;
+      --tag-text: #fce8ec;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+      --bar-bg: #150206;
+      --ok-color: #4cd18c;
+      --ok-bg: rgba(76, 209, 140, 0.12);
+      --warn-color: #e6a95c;
+      --warn-bg: rgba(230, 169, 92, 0.14);
+    }
+
+    :root[data-theme="light"] {
+      --bg-main: #f7f2e8;
+      --surface-card: #ffffff;
+      --surface-card-hover: #fcfbfa;
+      --surface-inner: #f2ebd9;
+
+      --cream: #6e0c19;
+      --cream-light: #20040a;
+      --cream-dim: #4d0a13;
+      --cream-border: rgba(110, 12, 25, 0.22);
+      --cream-border-strong: rgba(110, 12, 25, 0.65);
+      --cream-badge: rgba(110, 12, 25, 0.08);
+
+      --gold-accent: #8e6822;
+      --gold-badge: rgba(142, 104, 34, 0.12);
+
+      --text-main: #20040a;
+      --text-muted: #4e141e;
+      --text-soft: #7a3c46;
+
+      --tag-bg: #f5e4e8;
+      --tag-text: #6e0c19;
+      --shadow: 0 10px 28px rgba(78, 12, 22, 0.08);
+      --bar-bg: #eae3d5;
+      --ok-color: #1e7e4f;
+      --ok-bg: rgba(30, 126, 79, 0.10);
+      --warn-color: #a65c14;
+      --warn-bg: rgba(166, 92, 20, 0.10);
+    }
+
+    /* ==========================================================================
+       RESET Y ARQUITECTURA "ZERO-SCROLL"
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 48px 86px 48px;
+      position: relative;
+      height: calc(100vh - 86px);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      animation: fadeInSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.995);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍAS Y ENCABEZADOS
+       ========================================================================== */
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-accent);
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .slide-title {
+      font-size: 1.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .slide-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 20px;
+      max-width: 960px;
+    }
+
+    /* ==========================================================================
+       LÁMINA 1: PORTADA MINIMALISTA
+       ========================================================================== */
+    .hero-container {
+      text-align: center;
+      padding: 46px 20px;
+    }
+
+    .cursive-welcome {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.6rem;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="light"] .cursive-welcome {
+      color: #6e0c19;
+      text-shadow: none;
+    }
+
+    .hero-topic {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtopic {
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-accent);
+      background: var(--gold-badge);
+      color: var(--gold-accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       COMPONENTES DE DIÁLOGO Y TARJETAS
+       ========================================================================== */
+    .dialogue-card-center {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 36px 42px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 900px;
+      margin: 10px auto 0 auto;
+    }
+
+    .dialogue-main-heading {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+      margin-bottom: 24px;
+      letter-spacing: -0.4px;
+    }
+
+    .dialogue-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .dialogue-subbox {
+      background: var(--surface-inner);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      transition: border-color 0.2s ease;
+    }
+
+    .dialogue-subbox:hover {
+      border-color: var(--cream-border-strong);
+    }
+
+    .subbox-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--gold-accent);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subbox-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .subbox-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--cream-border-strong);
+    }
+
+    .card-highlight {
+      border: 1.5px solid var(--gold-accent);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--cream-border);
+      padding-bottom: 9px;
+      gap: 8px;
+    }
+
+    .card-tag {
+      font-size: 0.70rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--gold-badge);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-accent);
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok-color);
+      border: 1px solid var(--ok-color);
+      white-space: nowrap;
+    }
+
+    .badge-warn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      color: var(--warn-color);
+      border: 1px solid var(--warn-color);
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 1.10rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 7px;
+      line-height: 1.25;
+    }
+
+    .card-body {
+      font-size: 0.90rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .card-body p + p {
+      margin-top: 8px;
+    }
+
+    .mini-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mini-list li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .mini-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.62rem;
+      color: var(--gold-accent);
+    }
+
+    /* ==========================================================================
+       BLOQUES ESPECIALES: FRASES, GUIONES DE WHATSAPP Y EJEMPLOS
+       ========================================================================== */
+    .takeaway-strip {
+      margin-top: 18px;
+      text-align: center;
+      padding: 13px 20px;
+      background: var(--surface-inner);
+      border-radius: 10px;
+      border: 1px dashed var(--cream-border-strong);
+      font-size: 0.92rem;
+      color: var(--cream);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .script-bubble {
+      background: var(--surface-inner);
+      border: 1px solid var(--cream-border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.48;
+      user-select: text;
+    }
+
+    .script-note {
+      margin-top: 10px;
+      font-size: 0.80rem;
+      color: var(--gold-accent);
+      font-weight: 600;
+    }
+
+    .split-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-inner);
+      border: 1px solid var(--cream-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .step-row + .step-row {
+      margin-top: 10px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold-badge);
+      border: 1px solid var(--gold-accent);
+      color: var(--gold-accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 0.90rem;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .step-text span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .question-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--gold-badge);
+      border: 1px solid var(--gold-accent);
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.42;
+    }
+
+    .question-box strong {
+      color: var(--gold-accent);
+    }
+
+    .refs-footnote {
+      margin-top: 14px;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       BARRA INFERIOR DE CONTROLES, BRANDING Y NAVEGACIÓN
+       ========================================================================== */
+    .branding {
+      position: fixed;
+      bottom: 18px;
+      left: 36px;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .branding .logo-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.95rem;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    :root[data-theme="light"] .branding .logo-script {
+      color: #6e0c19;
+    }
+
+    .branding .tagline {
+      font-size: 0.62rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-accent);
+    }
+
+    .keyboard-hint {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      letter-spacing: 0.6px;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .nav-controls {
+      position: fixed;
+      bottom: 18px;
+      right: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bar-bg);
+      border: 1px solid var(--cream-border);
+      border-radius: 30px;
+      padding: 5px 10px;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--cream-border);
+      color: var(--cream);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--cream);
+      color: #20040a;
+      border-color: var(--cream);
+    }
+
+    :root[data-theme="light"] .nav-btn:hover:not(:disabled) {
+      background: #6e0c19;
+      color: #ffffff;
+      border-color: #6e0c19;
+    }
+
+    .nav-btn.icon-only {
+      width: 34px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 0.95rem;
+    }
+
+    .slide-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 6px;
+      letter-spacing: 1px;
+    }
+
+    .theme-toggle-btn {
+      background: var(--cream-badge);
+      border: 1px solid var(--cream-border);
+      color: var(--cream);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--cream);
+      color: #20040a;
+      border-color: var(--cream);
+    }
+
+    :root[data-theme="light"] .theme-toggle-btn:hover {
+      background: #6e0c19;
+      color: #ffffff;
+      border-color: #6e0c19;
+    }
+
+    /* ==========================================================================
+       AJUSTES PARA PANTALLAS COMPACTAS (MANTENIENDO ZERO-SCROLL)
+       ========================================================================== */
+    @media (max-height: 760px) {
+      .viewport {
+        padding: 14px 36px 76px 36px;
+        height: calc(100vh - 76px);
+      }
+      .slide-title {
+        font-size: 1.58rem;
+      }
+      .slide-subtitle {
+        font-size: 0.88rem;
+        margin-bottom: 14px;
+      }
+      .card {
+        padding: 15px 18px;
+      }
+      .card-title {
+        font-size: 1.0rem;
+      }
+      .card-body, .mini-list li {
+        font-size: 0.83rem;
+      }
+      .cursive-welcome {
+        font-size: 4.6rem;
+      }
+      .takeaway-strip {
+        margin-top: 12px;
+        padding: 10px 16px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .card-grid-3, .card-grid-2, .card-grid-4, .split-panel, .dialogue-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .keyboard-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="viewport">
+
+    <!-- LÁMINA 1: PORTADA MINIMALISTA -->
+    <section class="slide active" id="slide-1">
+      <div class="hero-container">
+        <h1 class="cursive-welcome">Bienvenida, Mayté</h1>
+        <div class="hero-topic">Tres Sombreros, Un Solo Vínculo</div>
+        <div class="hero-subtopic">Cómo Dirigir, Enseñar y Cobrar sin Perder la Confianza</div>
+        <div class="hero-pill">Sesión 7 · Liderazgo Dual y Gestión de Roles · 50 Min</div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 2: APERTURA CONVERSACIONAL (5 MIN) -->
+    <section class="slide" id="slide-2">
+      <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+        <span class="eyebrow">Alineación Inicial · Tu Nuevo Momento</span>
+        <h2 class="slide-title" style="margin-bottom: 20px;">Ya No Eres Solo Profe Particular</h2>
+
+        <div class="dialogue-card-center">
+          <div class="dialogue-main-heading">¿Cómo se sintió esta etapa con tu primera profesora?</div>
+
+          <div class="dialogue-grid-2">
+            <div class="dialogue-subbox">
+              <div class="subbox-tag">Lo que cambió</div>
+              <div class="subbox-title">De dar clases a dirigir una escuela</div>
+              <p class="subbox-desc">
+                Contratar a otra profesora es un hito enorme. Significa que tu método ya crece más allá de tus propias horas, pero también te pide ordenar cómo te relacionas con el equipo y con las familias.
+              </p>
+            </div>
+
+            <div class="dialogue-subbox">
+              <div class="subbox-tag">El objetivo de hoy</div>
+              <div class="subbox-title">Proteger el cariño con orden</div>
+              <p class="subbox-desc">
+                Veremos reglas sencillas para ejercer tus tres roles —directora, profesora y encargada de pagos— sin agotarte, sin incomodar a las mamás y sin perder la cercanía que te distingue.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 3: LOS TRES SOMBREROS (CONFLICTO DE ROLES) -->
+    <section class="slide" id="slide-3">
+      <div>
+        <span class="eyebrow">Diagnóstico · Liderazgo Dual (Pendijito et al., 2025)</span>
+        <h2 class="slide-title">Por Qué Te Cansas Cuando Mezclas los Tres Sombreros</h2>
+        <p class="slide-subtitle">
+          La investigación en escuelas pequeñas muestra que dirigir y enseñar al mismo tiempo genera tensión emocional cuando no se separan las funciones.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Sombrero 1</span>
+                <span class="badge-gold">En el aula</span>
+              </div>
+              <div class="card-title">La Profesora</div>
+              <div class="card-body">
+                <p>Tu energía está en escuchar, motivar, corregir técnica vocal y crear un espacio seguro para que el alumno disfrute y avance.</p>
+                <p><strong>Qué necesita este rol:</strong> Calidez, presencia total y cero distracciones de dinero o logística.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Sombrero 2</span>
+                <span class="badge-gold">En la escuela</span>
+              </div>
+              <div class="card-title">La Directora</div>
+              <div class="card-body">
+                <p>Acompañas a tu nueva profesora, cuidas que todas las clases mantengan tu nivel de calidad y tomas decisiones para crecer con orden.</p>
+                <p><strong>Qué necesita este rol:</strong> Visión de conjunto, acuerdos claros y tiempo para pensar sin apagar incendios.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Sombrero 3</span>
+                <span class="badge-gold">En la gestión</span>
+              </div>
+              <div class="card-title">La Administradora</div>
+              <div class="card-body">
+                <p>Envías recordatorios de pago, confirmas inscripciones, ordenas horarios y aplicas la política de reposiciones.</p>
+                <p><strong>Qué necesita este rol:</strong> Reglas iguales para todos, mensajes breves y horarios fijos de atención.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="takeaway-strip">
+          El problema no es usar los tres sombreros: el problema es usarlos en el mismo minuto y en la misma conversación.
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 4: FRONTERAS BORROSAS (BORDER THEORY) -->
+    <section class="slide" id="slide-4">
+      <div>
+        <span class="eyebrow">Cuidado de la Energía · Teoría de Fronteras (Adisa et al., 2019)</span>
+        <h2 class="slide-title">La Trampa del WhatsApp sin Horario</h2>
+        <p class="slide-subtitle">
+          Cuando el celular mantiene el negocio abierto las 24 horas, las fronteras entre tu vida personal y la academia desaparecen.
+        </p>
+
+        <div class="split-panel">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Sin fronteras claras</span>
+                <span class="badge-warn">Desgaste silencioso</span>
+              </div>
+              <div class="card-title">Lo que pasa cuando contestas siempre</div>
+              <ul class="mini-list">
+                <li>Una mamá te escribe el domingo a las 9 p.m. para mover una clase y te sientes obligada a responder por pena.</li>
+                <li>Al responder fuera de horario, sin querer enseñas que la escuela siempre está disponible y que las reglas son flexibles.</li>
+                <li>Luego, cuando necesitas cobrar o decir que no, sientes culpa y la otra persona se sorprende.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Con fronteras sanas</span>
+                <span class="badge-ok">Confianza profesional</span>
+              </div>
+              <div class="card-title">Lo que cambia cuando ordenas el canal</div>
+              <ul class="mini-list">
+                <li>WhatsApp Business tiene horario visible (por ejemplo, lunes a viernes de 9:00 a 19:00) y respuesta automática amable fuera de hora.</li>
+                <li>Separas un bloque fijo a la semana para temas administrativos y pagos: no cobras entre canción y canción.</li>
+                <li>Las familias perciben una academia seria y organizada; el orden eleva tu autoridad sin enfriar tu trato.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="takeaway-strip">
+          Poner horarios claros no te hace menos cercana; protege tu descanso para que en el aula sigas dando tu mejor versión.
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 5: 3 ESTRATEGIAS PARA NO AGOTARTE -->
+    <section class="slide" id="slide-5">
+      <div>
+        <span class="eyebrow">Afrontamiento del Rol · Zingade &amp; Hemanth Kumar (2024)</span>
+        <h2 class="slide-title">Tres Palancas Prácticas para Sostener los Tres Roles</h2>
+        <p class="slide-subtitle">
+          Los emprendedores que crecen sin quemarse no dependen solo de fuerza de voluntad; combinan tres tipos de hábitos concretos.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">1. Organizacionales</span>
+                <span class="badge-gold">Estructura</span>
+              </div>
+              <div class="card-title">Que las reglas trabajen por ti</div>
+              <ul class="mini-list">
+                <li>Define qué hace tu nueva profesora (enseñar y reportar avances) y qué haces tú (dirección y cobros).</li>
+                <li>Escribe en una sola hoja las reglas de pago, faltas y horarios al inscribirse.</li>
+                <li>Agrupa tus tareas administrativas en dos bloques fijos por semana.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">2. Interpersonales</span>
+                <span class="badge-gold">Vínculo</span>
+              </div>
+              <div class="card-title">Comunicación clara y cálida</div>
+              <ul class="mini-list">
+                <li>Habla de expectativas desde el primer día, antes de que exista un problema.</li>
+                <li>Avisa con qué sombrero estás hablando: “En clase nos enfocamos en la voz; por el chat vemos el pago”.</li>
+                <li>Escucha con empatía, pero sin cambiar las reglas de la escuela por incomodidad.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">3. Personales</span>
+                <span class="badge-gold">Sostenibilidad</span>
+              </div>
+              <div class="card-title">Cuidar a la fundadora</div>
+              <ul class="mini-list">
+                <li>No tomes un atraso de pago como algo personal ni como falta de cariño hacia tu trabajo.</li>
+                <li>Respeta tus horas sin pantalla para desconectarte de verdad.</li>
+                <li>Recuerda: decir “esta es nuestra política” es un acto de cuidado, no de rigidez.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 6: BALANCE DE CONTROL (SIMONS / KRUIS ET AL.) -->
+    <section class="slide" id="slide-6">
+      <div>
+        <span class="eyebrow">Control de Gestión · Simons (1995) y Kruis et al. (2016)</span>
+        <h2 class="slide-title">Controlar sin Volverte Policía: El Balance Inteligente</h2>
+        <p class="slide-subtitle">
+          El buen control no significa supervisar cada segundo. Significa combinar cuatro apoyos en la dosis justa para esta etapa de tu academia.
+        </p>
+
+        <div class="card-grid-4">
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">1. Creencias</span>
+                <span class="badge-ok">Prioridad Alta Hoy</span>
+              </div>
+              <div class="card-title">El “para qué” compartido</div>
+              <div class="card-body">
+                Que tu nueva profesora y las familias entiendan tu propósito: formación musical cuidada, metas claras y disfrute real, no clases improvisadas.
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">2. Límites</span>
+                <span class="badge-ok">Prioridad Alta Hoy</span>
+              </div>
+              <div class="card-title">Lo que sí y lo que no se negocia</div>
+              <div class="card-body">
+                Fechas de pago, aviso previo para cancelar, horarios de WhatsApp y canal único de coordinación. Los límites claros evitan malentendidos.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">3. Diagnóstico</span>
+                <span class="badge-gold">Simple y mensual</span>
+              </div>
+              <div class="card-title">Tus 3 números de calma</div>
+              <div class="card-body">
+                Horas administrativas, alumnos activos al día y pagos pendientes. Se revisan en 15 minutos sin convertirte en oficina burocrática.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">4. Interactivo</span>
+                <span class="badge-gold">Conversación viva</span>
+              </div>
+              <div class="card-title">Escuchar para mejorar</div>
+              <div class="card-body">
+                Una breve reunión quincenal con tu profesora para revisar cómo van los alumnos y qué ajustes necesita el método en la práctica.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 7: COBRANZA EMPÁTICA Y DESPERSONALIZADA -->
+    <section class="slide" id="slide-7">
+      <div>
+        <span class="eyebrow">Gestión de Clientes y Cobranza · Maranis (2025 / EXUS)</span>
+        <h2 class="slide-title">Cómo Cobrar sin Romper la Confianza</h2>
+        <p class="slide-subtitle">
+          Cuidar el servicio al cliente es aún más importante cuando hay un atraso: retener a una familia vale mucho más que buscar una nueva.
+        </p>
+
+        <div class="split-panel">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Error frecuente</span>
+                <span class="badge-warn">Cobro personal</span>
+              </div>
+              <div class="card-title">Cuando cobra “Mayté la amiga”</div>
+              <ul class="mini-list">
+                <li>Te da pena recordar el pago y dejas pasar dos semanas esperando que la familia se acuerde sola.</li>
+                <li>La deuda crece, a la mamá le da vergüenza volver y prefiere inventar una excusa para salirse de clases.</li>
+                <li>El vínculo se rompe justamente por no haber tenido un aviso simple y a tiempo.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Método profesional</span>
+                <span class="badge-ok">Sistema + Alerta Temprana</span>
+              </div>
+              <div class="card-title">Cuando cobra “el sistema de la escuela”</div>
+              <div class="step-row">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                  <strong>Despersonaliza el recordatorio</strong>
+                  <span>Todos reciben el mismo mensaje estándar los días 1 y 4. Nadie se siente señalado.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                  <strong>Activa una alerta temprana empática (Día 6)</strong>
+                  <span>Antes de que la deuda crezca, preguntas con calidez si hubo algún imprevisto y ofreces una fecha clara.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 8: GUIONES LISTOS PARA WHATSAPP BUSINESS -->
+    <section class="slide" id="slide-8">
+      <div>
+        <span class="eyebrow">Herramienta Práctica · Mensajes Listos para Usar</span>
+        <h2 class="slide-title">Tres Guiones para Cambiar de Sombrero con Elegancia</h2>
+        <p class="slide-subtitle">
+          Tener textos preparados evita que improvises desde el cansancio o la incomodidad. Puedes guardarlos como respuestas rápidas en WhatsApp Business.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Día 1 · Sistema</span>
+                <span class="badge-gold">Preventivo</span>
+              </div>
+              <div class="card-title">Recordatorio estándar</div>
+              <div class="script-bubble">
+                “Hola [Nombre], ¡buen inicio de mes! Te compartimos el recordatorio automático de la mensualidad de [Alumno] (vence el día 5). Aquí tienes los datos para transferencia. ¡Gracias por ser parte de nuestra escuela!”
+              </div>
+              <div class="script-note">Tono: Institucional, igual para todas las familias.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Día 6 · Directora</span>
+                <span class="badge-ok">Alerta temprana</span>
+              </div>
+              <div class="card-title">Seguimiento empático</div>
+              <div class="script-bubble">
+                “Hola [Nombre], espero que estén muy bien. En nuestro cierre semanal vimos pendiente la mensualidad de [Alumno]. ¿Todo bien por allá o prefieres que acordemos una fecha esta semana para dejarlo listo?”
+              </div>
+              <div class="script-note">Tono: Cálido, sin juicio, abre una solución concreta.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">En clase · Límite</span>
+                <span class="badge-gold">Protege el aula</span>
+              </div>
+              <div class="card-title">Si te hablan de pagos al salir</div>
+              <div class="script-bubble">
+                “¡Claro que sí! Para no quitarle minutos a la siguiente clase y darle el seguimiento bien hecho, te escribo hoy en el horario de administración por WhatsApp y ahí lo resolvemos en dos minutos.”
+              </div>
+              <div class="script-note">Tono: Amable, firme y separa el aula de la cobranza.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 9: EL CONTRATO PSICOLÓGICO CON TU NUEVA PROFESORA -->
+    <section class="slide" id="slide-9">
+      <div>
+        <span class="eyebrow">Gestión de Personas · Rousseau (1990) y Parra Serna (2018)</span>
+        <h2 class="slide-title">Tu Nueva Profesora: El Contrato que No Está en el Papel</h2>
+        <p class="slide-subtitle">
+          El contrato psicológico es el conjunto de expectativas mutuas (muchas veces no dichas) sobre respeto, apoyo y trato. Si se cuida, genera lealtad; si se descuida, genera rotación.
+        </p>
+
+        <div class="split-panel">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Contrato Transaccional</span>
+                <span class="badge-warn">Solo pago por hora</span>
+              </div>
+              <div class="card-title">Vínculo frágil y de corto plazo</div>
+              <ul class="mini-list">
+                <li>Solo se habla de horarios y dinero, sin retroalimentación ni acompañamiento.</li>
+                <li>La profesora siente que trabaja “suelta”, sin pertenecer a un proyecto.</li>
+                <li>Ante una oferta apenas más alta en otro lugar, se va —y existe riesgo de llevarse alumnos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Contrato Relacional / Equilibrado</span>
+                <span class="badge-ok">Confianza y retención</span>
+              </div>
+              <div class="card-title">Salario emocional + claridad</div>
+              <ul class="mini-list">
+                <li><strong>Claridad:</strong> Sabe exactamente qué se espera de sus clases y cómo funciona la escuela.</li>
+                <li><strong>Respaldo:</strong> Sabe que tú manejas los cobros y las conversaciones difíciles con papás.</li>
+                <li><strong>Reconocimiento y crecimiento:</strong> Siente orgullo de enseñar tu método y aprende contigo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="takeaway-strip">
+          Regla de oro con tu equipo: nunca dejes implícito lo que es importante. Convierte tus expectativas en acuerdos claros y amables.
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 10: CÓMO PRESENTAR A LA PROFESORA ANTE LAS FAMILIAS -->
+    <section class="slide" id="slide-10">
+      <div>
+        <span class="eyebrow">Transición de Confianza · De Persona a Academia</span>
+        <h2 class="slide-title">Cómo Transferir Confianza sin Perder tu Lugar de Directora</h2>
+        <p class="slide-subtitle">
+          Las familias confían en ti. Cuando entra una nueva profesora, tu trabajo es construir un puente para que confíen en la escuela completa.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Paso 1</span>
+                <span class="badge-gold">Validación</span>
+              </div>
+              <div class="card-title">Preséntala con respaldo real</div>
+              <div class="card-body">
+                <p>Evita decir “como ya no me da tiempo, te paso con otra maestra”.</p>
+                <p>Di: <strong>“Estamos creciendo como academia y elegí a [Nombre] porque trabaja con nuestra misma metodología y cuidado.”</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Paso 2</span>
+                <span class="badge-gold">Presencia</span>
+              </div>
+              <div class="card-title">Sigue visible como directora</div>
+              <div class="card-body">
+                <p>Haz un breve seguimiento al primer mes con la familia para preguntar cómo se sienten y supervisa el avance hacia el recital.</p>
+                <p>Así saben que <strong>tú sigues cuidando la calidad</strong> aunque no des todas las horas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Paso 3</span>
+                <span class="badge-gold">Canal único</span>
+              </div>
+              <div class="card-title">Protege a tu profesora</div>
+              <div class="card-body">
+                <p>Establece desde el día uno que los cambios de horario, faltas y pagos se ven solo por el WhatsApp de la academia.</p>
+                <p>Esto <strong>cuida la paz de tu profesora</strong> y mantiene el orden del negocio en tus manos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 11: PRÁCTICA EN VIVO (JUEGO DE ROLES) -->
+    <section class="slide" id="slide-11">
+      <div>
+        <span class="eyebrow">Práctica Guiada · 5 Minutos en Vivo</span>
+        <h2 class="slide-title">Entrenemos el Cambio de Sombrero</h2>
+        <p class="slide-subtitle">
+          Dos situaciones reales que suelen aparecer en los primeros meses. Probemos cómo responderías cuidando al mismo tiempo la regla y el vínculo.
+        </p>
+
+        <div class="card-grid-2">
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Escenario A · Familias y Cobro</span>
+                <span class="badge-gold">Roleplay 1</span>
+              </div>
+              <div class="card-title">La mamá querida que lleva 8 días de atraso</div>
+              <div class="card-body">
+                <p>Una mamá muy cercana, que siempre te recomienda en Monterrey, no ha pagado la mensualidad y justo te saluda súper contenta al recoger a su hijo después de clase.</p>
+              </div>
+              <div class="question-box">
+                <strong>Pregunta para ti:</strong> ¿Qué sombrero usas en la puerta del salón y qué mensaje envías después desde administración?
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Escenario B · Equipo y Fronteras</span>
+                <span class="badge-gold">Roleplay 2</span>
+              </div>
+              <div class="card-title">El mensaje del domingo por la noche</div>
+              <div class="card-body">
+                <p>Tu nueva profesora te escribe un domingo a las 9:00 p.m. porque una mamá consiguió su número personal y le pidió cambiar la clase de mañana.</p>
+              </div>
+              <div class="question-box">
+                <strong>Pregunta para ti:</strong> ¿Cómo respaldas a tu profesora el lunes en la mañana y cómo rediriges con cariño a la mamá al canal oficial?
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 12: PLAN DE ACCIÓN DE ESTA SEMANA -->
+    <section class="slide" id="slide-12">
+      <div>
+        <span class="eyebrow">Cierre y Compromisos · Implementación Ligera</span>
+        <h2 class="slide-title">Tus Tres Pasos para Esta Semana</h2>
+        <p class="slide-subtitle">
+          Sin complicarlo de más: tres acciones concretas para que tus roles convivan en paz desde mañana.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Acción 1</span>
+                <span class="badge-gold">Esta semana</span>
+              </div>
+              <div class="card-title">Fija tu bloque administrativo</div>
+              <div class="card-body">
+                Elige dos horarios fijos a la semana para pagos y coordinación, y guarda los tres guiones en WhatsApp Business con tu horario de atención visible.
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Acción 2</span>
+                <span class="badge-gold">20 minutos</span>
+              </div>
+              <div class="card-title">Charla de acuerdos con tu profe</div>
+              <div class="card-body">
+                Conversa con ella sobre qué necesita para sentirse cómoda, confirma que tú llevas los cobros y acuerden cómo reportará el avance de cada alumno.
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div>
+              <div class="card-header">
+                <span class="card-tag">Acción 3</span>
+                <span class="badge-gold">Día 1 al 6</span>
+              </div>
+              <div class="card-title">Estrena el cobro estándar</div>
+              <div class="card-body">
+                Envía el recordatorio institucional el próximo ciclo a todas las familias por igual y prueba la alerta temprana empática si alguien se atrasa.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="takeaway-strip">
+          “La claridad no enfría el vínculo: libera a tus relaciones de la culpa y te devuelve el disfrute de dirigir y enseñar.”
+        </div>
+
+        <div class="refs-footnote">
+          Respaldo conceptual adaptado de: Simons (1995); Kruis, Speklé &amp; Widener (2016); Pendijito et al. (2025); Zingade &amp; Hemanth Kumar (2024); Adisa et al. (2019); Rousseau (1990); Parra Serna (2018); Maranis (2025).
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BRANDING INMUTABLE DE CONSTANZA VALENTINA -->
+  <div class="branding">
+    <span class="logo-script">Constanza Valentina</span>
+    <span class="tagline">CONÓCETE · DECIDE · DISEÑA · EJECUTA</span>
+  </div>
+
+  <!-- AYUDA DE TECLADO -->
+  <div class="keyboard-hint">
+    Usa [←] [→] o [Espacio] para navegar · [Home] Inicio · [T] Tema
+  </div>
+
+  <!-- BARRA DE CONTROLES FIJA -->
+  <nav class="nav-controls" aria-label="Navegación de presentación">
+    <button class="nav-btn" id="homeBtn" title="Volver al inicio (Tecla Home)" aria-label="Volver al inicio">⌂ Home</button>
+    <button class="nav-btn" id="prevBtn" title="Lámina anterior (Flecha izquierda)" aria-label="Atrás">← Atrás</button>
+    <span class="slide-counter" id="slideCounter">01 / 12</span>
+    <button class="nav-btn" id="nextBtn" title="Siguiente lámina (Flecha derecha / Espacio)" aria-label="Siguiente">Siguiente →</button>
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema claro / oscuro (Tecla T)">
+      <span id="themeIcon">◐</span>
+      <span id="themeLabel">Modo Claro</span>
+    </button>
+  </nav>
+
+  <!-- JAVASCRIPT: NAVEGACIÓN Y CAMBIO DE TEMA DUAL -->
+  <script>
+    (function() {
+      'use strict';
+
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const homeBtn = document.getElementById('homeBtn');
+      const slideCounter = document.getElementById('slideCounter');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function updateSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+
+        slides[currentIndex].classList.remove('active');
+        currentIndex = index;
+        slides[currentIndex].classList.add('active');
+
+        const currentNum = String(currentIndex + 1).padStart(2, '0');
+        const totalNum = String(totalSlides).padStart(2, '0');
+        slideCounter.textContent = `${currentNum} / ${totalNum}`;
+
+        prevBtn.disabled = (currentIndex === 0);
+        prevBtn.style.opacity = (currentIndex === 0) ? '0.35' : '1';
+        prevBtn.style.cursor = (currentIndex === 0) ? 'default' : 'pointer';
+
+        nextBtn.disabled = (currentIndex === totalSlides - 1);
+        nextBtn.style.opacity = (currentIndex === totalSlides - 1) ? '0.35' : '1';
+        nextBtn.style.cursor = (currentIndex === totalSlides - 1) ? 'default' : 'pointer';
+      }
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          updateSlide(currentIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          updateSlide(currentIndex - 1);
+        }
+      }
+
+      function goHome() {
+        updateSlide(0);
+      }
+
+      function toggleTheme() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme') || 'dark';
+        const newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+        html.setAttribute('data-theme', newTheme);
+        themeLabel.textContent = (newTheme === 'dark') ? 'Modo Claro' : 'Modo Oscuro';
+      }
+
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      homeBtn.addEventListener('click', goHome);
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      window.addEventListener('keydown', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'PageDown':
+          case ' ':
+            e.preventDefault();
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+          case 'PageUp':
+            e.preventDefault();
+            prevSlide();
+            break;
+          case 'Home':
+            e.preventDefault();
+            goHome();
+            break;
+          case 't':
+          case 'T':
+            e.preventDefault();
+            toggleTheme();
+            break;
+        }
+      });
+
+      updateSlide(0);
+    })();
+  </script>
+</body>
+</html>

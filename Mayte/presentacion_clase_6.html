@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida Mayté — Monitoreo Estratégico: Indicadores Clave para Crecer con Calma</title>
+  
+  <!-- Tipografía Oficial: Plus Jakarta Sans y Great Vibes (Cursiva) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y TEMAS: MODO OSCURO (VINO TINTO SÓLIDO) Y MODO CLARO (CREMA PAPEL)
+       ========================================================================== */
+    :root[data-theme="dark"] {
+      --bg-main: #20040a;             /* Vino tinto profundo */
+      --surface-card: #2c0810;        /* Superficie tarjeta vino */
+      --surface-card-hover: #360b15;
+      --surface-inner: #190308;        /* Recuadro interno oscuro */
+      
+      --cream: #f5efe4;               /* Crema estándar */
+      --cream-light: #fdfaf5;         /* Crema brillante */
+      --cream-dim: #d9cdbe;           /* Crema apagado para lectura */
+      --cream-border: rgba(245, 239, 228, 0.22);
+      --cream-border-strong: rgba(245, 239, 228, 0.55);
+      --cream-badge: rgba(245, 239, 228, 0.10);
+      
+      --gold-accent: #c8a251;         /* Oro viejo para acentos */
+      --gold-badge: rgba(200, 162, 81, 0.16);
+      
+      --text-main: #fdfaf5;
+      --text-muted: #d9cdbe;
+      --text-soft: #a8968d;
+      
+      --tag-bg: #4a0e1a;
+      --tag-text: #fce8ec;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+      --bar-bg: #150206;
+    }
+
+    :root[data-theme="light"] {
+      --bg-main: #f7f2e8;             /* Fondo Crema Cálido */
+      --surface-card: #ffffff;        /* Tarjeta blanca limpia */
+      --surface-card-hover: #fcfbfa;
+      --surface-inner: #f2ebd9;        /* Recuadro cálido contrastado */
+      
+      --cream: #6e0c19;               /* Acento Vino Tinto */
+      --cream-light: #20040a;         /* Vino carbón profundo */
+      --cream-dim: #4d0a13;
+      --cream-border: rgba(110, 12, 25, 0.22);
+      --cream-border-strong: rgba(110, 12, 25, 0.65);
+      --cream-badge: rgba(110, 12, 25, 0.08);
+      
+      --gold-accent: #8e6822;         /* Oro más denso para fondo claro */
+      --gold-badge: rgba(142, 104, 34, 0.12);
+      
+      --text-main: #20040a;           /* Texto vino carbón */
+      --text-muted: #4e141e;          /* Texto vino medio */
+      --text-soft: #7a3c46;
+      
+      --tag-bg: #f5e4e8;
+      --tag-text: #6e0c19;
+      --shadow: 0 10px 28px rgba(78, 12, 22, 0.08);
+      --bar-bg: #eae3d5;
+    }
+
+    /* ==========================================================================
+       RESET Y ARQUITECTURA "ZERO-SCROLL"
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden; /* Cero scroll vertical en láminas */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* VIEWPORT PRINCIPAL */
+    .viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 48px 84px 48px;
+      position: relative;
+      height: calc(100vh - 84px);
+    }
+
+    /* LÁMINAS (SLIDES) */
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      animation: fadeInSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.995);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍAS Y ENCABEZADOS
+       ========================================================================== */
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-accent);
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .slide-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .slide-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 22px;
+      max-width: 980px;
+    }
+
+    /* ==========================================================================
+       LÁMINA 1: PORTADA MINIMALISTA (SOLO TITULARES Y SALUDO)
+       ========================================================================== */
+    .hero-container {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .cursive-welcome {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.6rem;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="light"] .cursive-welcome {
+      color: #6e0c19;
+      text-shadow: none;
+    }
+
+    .hero-topic {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtopic {
+      font-size: 1.22rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
+    }
+
+    /* ==========================================================================
+       LÁMINA 2: THE BIG PICTURE (ROADMAP DE 6 UNIDADES)
+       ========================================================================== */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .roadmap-card {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 142px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .roadmap-card.completed {
+      opacity: 0.88;
+    }
+
+    .roadmap-card.current {
+      border: 2px solid var(--gold-accent);
+      background: var(--surface-inner);
+      box-shadow: 0 0 24px rgba(200, 162, 81, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .unit-tag {
+      font-size: 0.70rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold-accent);
+    }
+
+    .unit-status-done {
+      font-size: 0.70rem;
+      font-weight: 700;
+      color: #27ae60;
+      background: rgba(39, 174, 96, 0.12);
+      padding: 2px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(39, 174, 96, 0.35);
+    }
+
+    .unit-status-current {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--gold-badge);
+      padding: 3px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-accent);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .roadmap-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .roadmap-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       LÁMINA 3: TU SEMANA Y TU NUEVA BRÚJULA (MINIMALISTA)
+       ========================================================================== */
+    .dialogue-card-center {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 44px 48px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 860px;
+      margin: 12px auto 0 auto;
+    }
+
+    .dialogue-main-heading {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+      margin-bottom: 30px;
+      letter-spacing: -0.5px;
+    }
+
+    .dialogue-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      text-align: left;
+    }
+
+    .dialogue-subbox {
+      background: var(--surface-inner);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      transition: border-color 0.2s ease;
+    }
+
+    .dialogue-subbox:hover {
+      border-color: var(--cream-border-strong);
+    }
+
+    .subbox-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--gold-accent);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subbox-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .subbox-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       COMPONENTES DE CONTENIDO Y TARJETAS
+       ========================================================================== */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--cream-border-strong);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--cream-border);
+      padding-bottom: 10px;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .card-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-body p + p {
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       CAJAS DE FÓRMULAS MATEMÁTICAS E INDICADORES
+       ========================================================================== */
+    .indicator-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .formula-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meta-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .formula-display {
+      background: var(--surface-inner);
+      border: 1px solid var(--cream-border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    .formula-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+    }
+
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: vertical;
+      vertical-align: middle;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .numerator {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--cream);
+      display: block;
+      width: 100%;
+    }
+
+    .denominator {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding-top: 5px;
+      display: block;
+      width: 100%;
+    }
+
+    .formula-mult {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+    }
+
+    .meta-box {
+      background: var(--surface-inner);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border-left: 3px solid var(--gold-accent);
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--gold-accent);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .meta-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       TABLAS RESUMEN COMPACTAS (ZERO-SCROLL)
+       ========================================================================== */
+    .table-container {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .table-clean {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    .table-clean th {
+      background: var(--surface-inner);
+      color: var(--cream);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--cream-border);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .table-clean td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--cream-border);
+      color: var(--text-main);
+      vertical-align: middle;
+      line-height: 1.35;
+    }
+
+    .table-clean tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-target {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--gold-badge);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-accent);
+      white-space: nowrap;
+    }
+
+    .code-formula {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 0.80rem;
+      color: var(--text-muted);
+      background: var(--surface-inner);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       BARRA INFERIOR DE CONTROLES, BRANDING Y NAVEGACIÓN
+       ========================================================================== */
+    .branding {
+      position: fixed;
+      bottom: 20px;
+      left: 36px;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .branding .logo-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.95rem;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    :root[data-theme="light"] .branding .logo-script {
+      color: #6e0c19;
+    }
+
+    .branding .tagline {
+      font-size: 0.62rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-accent);
+    }
+
+    .nav-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bar-bg);
+      border: 1px solid var(--cream-border);
+      border-radius: 30px;
+      padding: 5px 10px;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--cream-border);
+      color: var(--cream);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--cream);
+      color: #20040a;
+      border-color: var(--cream);
+    }
+
+    :root[data-theme="light"] .nav-btn:hover {
+      background: #6e0c19;
+      color: #ffffff;
+      border-color: #6e0c19;
+    }
+
+    .slide-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 8px;
+      letter-spacing: 1px;
+    }
+
+    .theme-toggle-btn {
+      background: var(--cream-badge);
+      border: 1px solid var(--cream-border);
+      color: var(--cream);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--cream);
+      color: #20040a;
+      border-color: var(--cream);
+    }
+
+    :root[data-theme="light"] .theme-toggle-btn:hover {
+      background: #6e0c19;
+      color: #ffffff;
+      border-color: #6e0c19;
+    }
+
+    .keyboard-hint {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      letter-spacing: 0.8px;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="viewport">
+
+    <!-- LÁMINA 1: PORTADA MINIMALISTA -->
+    <section class="slide active" id="slide-1">
+      <div class="hero-container">
+        <h1 class="cursive-welcome">Bienvenida Mayté</h1>
+        <div class="hero-topic">Monitoreo Estratégico</div>
+        <div class="hero-subtopic">Indicadores Clave para Crecer con Calma</div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 2: THE BIG PICTURE (ROADMAP DE 6 UNIDADES) -->
+    <section class="slide" id="slide-2">
+      <div>
+        <span class="eyebrow">Visión General · The Big Picture</span>
+        <h2 class="slide-title">Programa de Acompañamiento Estratégico</h2>
+        <p class="slide-subtitle">
+          El camino recorrido a lo largo de las seis unidades para estructurar el crecimiento de tu academia de música.
+        </p>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-card completed">
+            <div class="roadmap-top">
+              <span class="unit-tag">Unidad 1</span>
+              <span class="unit-status-done">✓ Completada</span>
+            </div>
+            <div class="roadmap-title">1. Diagnóstico</div>
+            <div class="roadmap-desc">Punto de partida, matriz de talentos, fortalezas y detección de cuellos de botella.</div>
+          </div>
+
+          <div class="roadmap-card completed">
+            <div class="roadmap-top">
+              <span class="unit-tag">Unidad 2</span>
+              <span class="unit-status-done">✓ Completada</span>
+            </div>
+            <div class="roadmap-title">2. Contexto</div>
+            <div class="roadmap-desc">Entorno de mercado en Monterrey, posicionamiento boutique y propuesta de valor única.</div>
+          </div>
+
+          <div class="roadmap-card completed">
+            <div class="roadmap-top">
+              <span class="unit-tag">Unidad 3</span>
+              <span class="unit-status-done">✓ Completada</span>
+            </div>
+            <div class="roadmap-title">3. Priorizar</div>
+            <div class="roadmap-desc">Qué tareas delegar, qué automatizar y qué responsabilidades conserva la directora.</div>
+          </div>
+
+          <div class="roadmap-card completed">
+            <div class="roadmap-top">
+              <span class="unit-tag">Unidad 4</span>
+              <span class="unit-status-done">✓ Completada</span>
+            </div>
+            <div class="roadmap-title">4. Costos</div>
+            <div class="roadmap-desc">Estructura fija vs. variable, costeo por ciclo trimestral y punto de equilibrio.</div>
+          </div>
+
+          <div class="roadmap-card completed">
+            <div class="roadmap-top">
+              <span class="unit-tag">Unidad 5</span>
+              <span class="unit-status-done">✓ Completada</span>
+            </div>
+            <div class="roadmap-title">5. Plan</div>
+            <div class="roadmap-desc">Ruta de crecimiento liviano (asset-light) y blindaje ante los 5 riesgos de crecer.</div>
+          </div>
+
+          <div class="roadmap-card current">
+            <div class="roadmap-top">
+              <span class="unit-tag" style="color:var(--text-main); font-weight:800;">Unidad 6</span>
+              <span class="unit-status-current">★ Dónde estamos hoy</span>
+            </div>
+            <div class="roadmap-title" style="color:var(--gold-accent);">6. Monitoreo</div>
+            <div class="roadmap-desc">Indicadores clave de gestión, señales de alerta temprana y tablero de control.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 3: TU SEMANA Y TU NUEVA BRÚJULA (MINIMALISTA) -->
+    <section class="slide" id="slide-3">
+      <div style="text-align: center; max-width: 860px; margin: 0 auto;">
+        <span class="eyebrow">Alineación Inicial · Sistema de Creencias</span>
+        <h2 class="slide-title" style="margin-bottom: 24px;">Tu Semana y tu Nueva Brújula</h2>
+
+        <div class="dialogue-card-center">
+          <div class="dialogue-main-heading">¿Cómo vamos?</div>
+
+          <div class="dialogue-grid-2">
+            <div class="dialogue-subbox">
+              <div class="subbox-tag">Punto 1</div>
+              <div class="subbox-title">Resumen de la semana</div>
+              <p class="subbox-desc">
+                Operación real en el aula, nivel de energía docente y balance de tus días.
+              </p>
+            </div>
+
+            <div class="dialogue-subbox">
+              <div class="subbox-tag">Punto 2</div>
+              <div class="subbox-title">Misión, Visión y Valores</div>
+              <p class="subbox-desc">
+                La nueva brújula reestructurada para la cultura y dirección de tu academia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 4: EL PARA QUÉ DE LOS INDICADORES -->
+    <section class="slide" id="slide-4">
+      <div>
+        <span class="eyebrow">Marco Conceptual · Control Diagnóstico (Robert Simons)</span>
+        <h2 class="slide-title">¿Para Qué Medir en una Escuela de Música?</h2>
+        <p class="slide-subtitle">
+          Medir no es burocracia ni desconfianza; es el andamiaje que te otorga libertad directiva y protege tu salud docente.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Paz Mental</span>
+            </div>
+            <div class="card-title">De la Angustia a la Certeza</div>
+            <div class="card-body">
+              <p>Un riesgo sin indicador es una preocupación difusa que no te deja dormir.</p>
+              <p>Un riesgo con indicador se convierte en una alarma temprana visible que puedes revisar en solo 15 minutos al mes con números claros.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Vocación Activa</span>
+            </div>
+            <div class="card-title">Blindar tus Clases de Canto</div>
+            <div class="card-body">
+              <p>Enseñas excelente y disfrutas profundamente el aula. Tu objetivo al crecer no es encerrarte en una oficina.</p>
+              <p>Los indicadores señalan exactamente cuándo automatizar o delegar tareas para que sigas frente a tus alumnos sin saturarte.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Estrategia Real</span>
+            </div>
+            <div class="card-title">Paso Firme en Monterrey</div>
+            <div class="card-body">
+              <p>Evitar decisiones precipitadas, como rentar un local costoso antes de contar con la masa crítica comprobada.</p>
+              <p>Validar la retención y la solvencia con datos reales de tu negocio antes de dar el siguiente paso de inversión.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 5: RIESGO 1 - ÍNDICE DE CARGA ADMINISTRATIVA -->
+    <section class="slide" id="slide-5">
+      <div>
+        <span class="eyebrow">Blindaje de Riesgo 1 · La Trampa de la Omnipresencia</span>
+        <h2 class="slide-title">Índice de Carga Administrativa (ICA)</h2>
+        <p class="slide-subtitle">
+          Monitorea cuánto tiempo consumen la cobranza y la coordinación manual para proteger tus horas de docencia y dirección.
+        </p>
+
+        <div class="indicator-layout">
+          <div class="formula-panel">
+            <div>
+              <span class="card-tag">Fórmula Matemática</span>
+              <div class="formula-display">
+                <span class="formula-name">ICA =</span>
+                <span class="fraction">
+                  <span class="numerator">Horas semanales en tareas administrativas y chats manuales</span>
+                  <span class="denominator">Horas totales trabajadas en la semana</span>
+                </span>
+                <span class="formula-mult">× 100</span>
+              </div>
+              <div class="card-body">
+                <p><strong>Qué mide:</strong> El porcentaje de tu energía absorbido por recordar pagos, coordinar horarios y responder dudas repetitivas por WhatsApp.</p>
+                <p><strong>Por qué importa:</strong> Tú debes dirigir y dar clases de alto valor; las tareas administrativas son las primeras que deben automatizarse o delegarse.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="meta-panel">
+            <div>
+              <span class="card-tag">Meta a Priori y Parámetros</span>
+              <div class="meta-box" style="border-left-color: #27ae60;">
+                <div class="meta-label">Meta Esperada (Saludable)</div>
+                <div class="meta-value">≤ 15% del tiempo semanal</div>
+                <div class="meta-desc">Máximo 5 a 6 horas a la semana en trámites administrativos.</div>
+              </div>
+              <div class="meta-box" style="border-left-color: #e74c3c;">
+                <div class="meta-label">Umbral de Alerta Temprana</div>
+                <div class="meta-value">> 25% del tiempo</div>
+                <div class="meta-desc">Alarma de micromanagement: urgencia de activar WhatsApp Business o apoyo.</div>
+              </div>
+            </div>
+            <div class="meta-box" style="margin-top: 10px; background: transparent; border: 1px dashed var(--cream-border);">
+              <div class="meta-label">Reparto Semanal Ideal de Mayté</div>
+              <div class="meta-desc"><strong>55%–65%</strong> Clases de canto · <strong>25%–30%</strong> Dirección y estrategia · <strong>≤ 15%</strong> Trámites.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 6: RIESGO 2 - TASA DE VINCULACIÓN INSTITUCIONAL -->
+    <section class="slide" id="slide-6">
+      <div>
+        <span class="eyebrow">Blindaje de Riesgo 2 · La Fuga del Maestro</span>
+        <h2 class="slide-title">Tasa de Vinculación Institucional (TVI)</h2>
+        <p class="slide-subtitle">
+          Asegura que los alumnos amen y pertenezcan a la academia en su conjunto, y no exclusivamente al profesor individual.
+        </p>
+
+        <div class="indicator-layout">
+          <div class="formula-panel">
+            <div>
+              <span class="card-tag">Fórmula Matemática</span>
+              <div class="formula-display">
+                <span class="formula-name">TVI =</span>
+                <span class="fraction">
+                  <span class="numerator">Alumnos activos que asisten a recitales, ensambles y talleres</span>
+                  <span class="denominator">Total de alumnos activos matriculados en la academia</span>
+                </span>
+                <span class="formula-mult">× 100</span>
+              </div>
+              <div class="card-body">
+                <p><strong>Qué mide:</strong> El grado en que tus estudiantes experimentan la vida colectiva de la escuela (comunidad, escenario, metodología) más allá de su clase semanal.</p>
+                <p><strong>Por qué protege:</strong> Si un docente asistente decidiera independizarse, los alumnos se quedan porque valoran el ecosistema que solo tu escuela les ofrece.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="meta-panel">
+            <div>
+              <span class="card-tag">Meta a Priori y Parámetros</span>
+              <div class="meta-box" style="border-left-color: #27ae60;">
+                <div class="meta-label">Meta Esperada (Comunidad Sólida)</div>
+                <div class="meta-value">≥ 80% de vinculación</div>
+                <div class="meta-desc">Al menos 8 de cada 10 alumnos participan en las actividades de la escuela.</div>
+              </div>
+              <div class="meta-box" style="border-left-color: #e74c3c;">
+                <div class="meta-label">Umbral de Alerta Temprana</div>
+                <div class="meta-value">< 70% de vinculación</div>
+                <div class="meta-desc">Riesgo alto de fuga: los alumnos solo conocen a su maestro particular de aula.</div>
+              </div>
+            </div>
+            <div class="meta-box" style="margin-top: 10px; background: transparent; border: 1px dashed var(--cream-border);">
+              <div class="meta-label">Frecuencia de Medición</div>
+              <div class="meta-desc">Trimestral (al cierre de cada ciclo formativo de 12 semanas y recital).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 7: RIESGO 3 - ÍNDICE DE LOGRO PEDAGÓGICO -->
+    <section class="slide" id="slide-7">
+      <div>
+        <span class="eyebrow">Blindaje de Riesgo 3 · La Fábrica de Cantantes</span>
+        <h2 class="slide-title">Índice de Logro Pedagógico Individual (ILPI)</h2>
+        <p class="slide-subtitle">
+          Garantiza que el crecimiento en número de alumnos no diluya la excelencia técnica ni el trato personalizado de tu método.
+        </p>
+
+        <div class="indicator-layout">
+          <div class="formula-panel">
+            <div>
+              <span class="card-tag">Fórmula Matemática</span>
+              <div class="formula-display">
+                <span class="formula-name">ILPI =</span>
+                <span class="fraction">
+                  <span class="numerator">Alumnos que logran su meta vocal y cantan en el recital</span>
+                  <span class="denominator">Total de alumnos que iniciaron el ciclo trimestral</span>
+                </span>
+                <span class="formula-mult">× 100</span>
+              </div>
+              <div class="card-body">
+                <p><strong>Qué mide:</strong> La efectividad real del aprendizaje observable al final de cada bloque de 12 semanas.</p>
+                <p><strong>Por qué importa:</strong> Impide que la academia se vuelva una "fábrica masiva" donde los alumnos se estancan o se desmotivan por falta de seguimiento.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="meta-panel">
+            <div>
+              <span class="card-tag">Meta a Priori y Parámetros</span>
+              <div class="meta-box" style="border-left-color: #27ae60;">
+                <div class="meta-label">Meta Esperada (Excelencia Docente)</div>
+                <div class="meta-value">≥ 85% de avance cumplido</div>
+                <div class="meta-desc">La gran mayoría de los alumnos culmina su ciclo con metas y repertorio consolidado.</div>
+              </div>
+              <div class="meta-box" style="border-left-color: #e74c3c;">
+                <div class="meta-label">Umbral de Alerta Temprana</div>
+                <div class="meta-value">< 75% de cumplimiento</div>
+                <div class="meta-desc">Señal de desmotivación, rezago técnico o sobrecarga de alumnos por horario.</div>
+              </div>
+            </div>
+            <div class="meta-box" style="margin-top: 10px; background: transparent; border: 1px dashed var(--cream-border);">
+              <div class="meta-label">Complemento Cualitativo</div>
+              <div class="meta-desc">Encuesta breve de 2 preguntas a los padres al finalizar el recital (progreso y calidez).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 8: RIESGO 4 - TASA DE RESOLUCIÓN DE FRICCIONES -->
+    <section class="slide" id="slide-8">
+      <div>
+        <span class="eyebrow">Blindaje de Riesgo 4 · La Espina Digital</span>
+        <h2 class="slide-title">Tasa de Resolución Privada de Fricciones (TRPF)</h2>
+        <p class="slide-subtitle">
+          Agilidad para escuchar, atender y resolver inquietudes por canal privado antes de que escalen a redes sociales.
+        </p>
+
+        <div class="indicator-layout">
+          <div class="formula-panel">
+            <div>
+              <span class="card-tag">Fórmula Matemática</span>
+              <div class="formula-display">
+                <span class="formula-name">TRPF =</span>
+                <span class="fraction">
+                  <span class="numerator">Inquietudes o quejas resueltas en privado en &lt; 24 h hábiles</span>
+                  <span class="denominator">Total de inquietudes o quejas recibidas en el mes</span>
+                </span>
+                <span class="formula-mult">× 100</span>
+              </div>
+              <div class="card-body">
+                <p><strong>Qué mide:</strong> La rapidez y empatía con que la academia acoge dudas de horarios, pagos o situaciones de clase.</p>
+                <p><strong>Por qué protege:</strong> Cuando una familia siente que se le escucha con calidez y rapidez en privado, nunca siente la necesidad de quejarse en público.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="meta-panel">
+            <div>
+              <span class="card-tag">Meta a Priori y Parámetros</span>
+              <div class="meta-box" style="border-left-color: #27ae60;">
+                <div class="meta-label">Meta Esperada (Atención Impecable)</div>
+                <div class="meta-value">100% atendidas en &lt; 24 h</div>
+                <div class="meta-desc">Y resolución satisfactoria de la inconformidad ≥ 90%.</div>
+              </div>
+              <div class="meta-box" style="border-left-color: #e74c3c;">
+                <div class="meta-label">Umbral de Alerta Temprana</div>
+                <div class="meta-value">> 24 horas sin respuesta</div>
+                <div class="meta-desc">Cualquier mensaje de queja sin atender genera fricción y daña la confianza.</div>
+              </div>
+            </div>
+            <div class="meta-box" style="margin-top: 10px; background: transparent; border: 1px dashed var(--cream-border);">
+              <div class="meta-label">Canal Recomendado</div>
+              <div class="meta-desc">WhatsApp Business exclusivo de la academia con horarios claros de atención.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 9: RIESGO 5 - UMBRAL DE VALIDACIÓN PRE-ARRIENDO -->
+    <section class="slide" id="slide-9">
+      <div>
+        <span class="eyebrow">Blindaje de Riesgo 5 · El Espejismo del Gran Local</span>
+        <h2 class="slide-title">Umbral de Validación Pre-Arriendo (UVPA)</h2>
+        <p class="slide-subtitle">
+          Protege tu tranquilidad financiera impidiendo firmar contratos de renta fija antes de tener una masa crítica demostrada.
+        </p>
+
+        <div class="indicator-layout">
+          <div class="formula-panel">
+            <div>
+              <span class="card-tag">Fórmula Matemática</span>
+              <div class="formula-display">
+                <span class="formula-name">UVPA =</span>
+                <span class="fraction">
+                  <span class="numerator">Alumnos activos recurrentes con colegiatura al día</span>
+                  <span class="denominator">Meta canónica de punto de equilibrio (30 alumnos)</span>
+                </span>
+                <span class="formula-mult">× 100</span>
+              </div>
+              <div class="card-body">
+                <p><strong>Qué mide:</strong> El porcentaje de avance hacia los 30 alumnos que pagan mensualmente tu propuesta formativa.</p>
+                <p><strong>Regla de oro:</strong> Mientras no alcances el 100%, la escuela opera en formato liviano (asset-light), rentando salas por hora solo cuando hay clases.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="meta-panel">
+            <div>
+              <span class="card-tag">Meta a Priori y Parámetros</span>
+              <div class="meta-box" style="border-left-color: #27ae60;">
+                <div class="meta-label">Meta para Firmar Local Propio</div>
+                <div class="meta-value">≥ 100% durante 3 meses</div>
+                <div class="meta-desc">Sostener 30 alumnos de forma continua antes de buscar local físico en Monterrey.</div>
+              </div>
+              <div class="meta-box" style="border-left-color: #e74c3c;">
+                <div class="meta-label">Regla de Protección</div>
+                <div class="meta-value">&lt; 100% = Cero costo fijo</div>
+                <div class="meta-desc">Prohibido comprometer rentas mensuales fijas mientras no se valide la base.</div>
+              </div>
+            </div>
+            <div class="meta-box" style="margin-top: 10px; background: transparent; border: 1px dashed var(--cream-border);">
+              <div class="meta-label">Protección Antiestacional</div>
+              <div class="meta-desc">Blindaje directo contra caídas de ingresos en Semana Santa, julio y agosto.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 10: CRECIMIENTO CLÁSICO - RETENCIÓN Y CONVERSIÓN -->
+    <section class="slide" id="slide-10">
+      <div>
+        <span class="eyebrow">Crecimiento Clásico · Fidelización y Entrada</span>
+        <h2 class="slide-title">Salud de Matrícula: Retención y Conversión</h2>
+        <p class="slide-subtitle">
+          Los dos termómetros fundamentales del flujo de alumnos para una escuela de enseñanza continua.
+        </p>
+
+        <div class="card-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Fidelización de Familias</span>
+              <span class="badge-target">Meta: ≥ 80% – 85%</span>
+            </div>
+            <div class="card-title">Tasa de Retención Trimestral</div>
+            <div class="formula-display" style="padding: 10px 14px; margin: 10px 0;">
+              <span class="fraction">
+                <span class="numerator">Alumnos que renuevan matrícula para el siguiente ciclo</span>
+                <span class="denominator">Total de alumnos que finalizaron el ciclo actual</span>
+              </span>
+              <span class="formula-mult">× 100</span>
+            </div>
+            <div class="card-body">
+              <p><strong>Por qué importa:</strong> Retener a un estudiante satisfecho cuesta una quinta parte de lo que cuesta captar a uno nuevo en Monterrey.</p>
+              <p><strong>Lectura directiva:</strong> Si renueva el 85%, tu negocio es predecible y tus ingresos son estables mes con mes.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Efectividad Comercial</span>
+              <span class="badge-target">Meta: ≥ 25% – 35%</span>
+            </div>
+            <div class="card-title">Tasa de Conversión de Prospectos</div>
+            <div class="formula-display" style="padding: 10px 14px; margin: 10px 0;">
+              <span class="fraction">
+                <span class="numerator">Alumnos nuevos inscritos con pago de ciclo confirmado</span>
+                <span class="denominator">Total de familias que solicitaron informes por WhatsApp</span>
+              </span>
+              <span class="formula-mult">× 100</span>
+            </div>
+            <div class="card-body">
+              <p><strong>Por qué importa:</strong> Mide si los mensajes informativos comunican el valor real y la calidad de la academia.</p>
+              <p><strong>Lectura directiva:</strong> De cada 10 papás que preguntan informes, 2 a 3 deben inscribirse si el mensaje es claro y profesional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 11: CRECIMIENTO CLÁSICO - RECOMENDACIÓN Y CAJA -->
+    <section class="slide" id="slide-11">
+      <div>
+        <span class="eyebrow">Crecimiento Clásico · Reputación y Solvencia</span>
+        <h2 class="slide-title">Reputación y Blindaje de Caja</h2>
+        <p class="slide-subtitle">
+          Medir la fuerza del boca a boca orgánico y la resistencia financiera ante meses de baja actividad.
+        </p>
+
+        <div class="card-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">El Termómetro de Oro</span>
+              <span class="badge-target">Meta: ≥ 60%</span>
+            </div>
+            <div class="card-title">Coeficiente de Recomendación Orgánica</div>
+            <div class="formula-display" style="padding: 10px 14px; margin: 10px 0;">
+              <span class="fraction">
+                <span class="numerator">Nuevos alumnos que llegaron por recomendación directa</span>
+                <span class="denominator">Total de nuevos alumnos inscritos en el ciclo</span>
+              </span>
+              <span class="formula-mult">× 100</span>
+            </div>
+            <div class="card-body">
+              <p><strong>Por qué importa:</strong> Confirma que tu excelencia pedagógica es el principal motor de crecimiento, sin depender de publicidad costosa.</p>
+              <p><strong>Lectura directiva:</strong> Al menos 6 de cada 10 nuevos alumnos deben llegar diciendo: <em>"me recomendó la mamá de Sofía"</em>.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Paz Mental y Solvencia</span>
+              <span class="badge-target">Meta: ≥ 3 Meses</span>
+            </div>
+            <div class="card-title">Meses de Reserva Operativa (Colchón)</div>
+            <div class="formula-display" style="padding: 10px 14px; margin: 10px 0;">
+              <span class="fraction">
+                <span class="numerator">Saldo total en cuenta de reserva del negocio (MXN)</span>
+                <span class="denominator">Costos operativos fijos mensuales promedio (MXN)</span>
+              </span>
+            </div>
+            <div class="card-body">
+              <p><strong>Por qué importa:</strong> Monterrey tiene marcados períodos de vacaciones escolares donde las inscripciones bajan.</p>
+              <p><strong>Lectura directiva:</strong> Contar con 3 meses de costos cubiertos en el banco te permite pagar compromisos con total calma en verano.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 12: TABLA RESUMEN - INDICADORES DE RIESGO -->
+    <section class="slide" id="slide-12">
+      <div>
+        <span class="eyebrow">Cuadro de Mando Directivo · Síntesis de Blindaje</span>
+        <h2 class="slide-title">Tabla Resumen: Indicadores de Riesgo</h2>
+        <p class="slide-subtitle">
+          Consolidado de fórmulas matemáticas y metas a priori para mitigar los 5 riesgos de crecimiento.
+        </p>
+
+        <div class="table-container">
+          <table class="table-clean">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Indicador</th>
+                <th style="width: 22%;">Riesgo Asociado</th>
+                <th style="width: 30%;">Fórmula Matemática</th>
+                <th style="width: 14%;">Meta a Priori</th>
+                <th style="width: 10%;">Frecuencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fuga Administrativa (ICA)</strong></td>
+                <td>Omnipresencia / Micromanagement</td>
+                <td><span class="code-formula">(H. Admin / H. Totales) × 100</span></td>
+                <td><span class="badge-target">≤ 15%</span></td>
+                <td>Semanal</td>
+              </tr>
+              <tr>
+                <td><strong>Vinculación Institucional (TVI)</strong></td>
+                <td>Fuga del Maestro / Pérdida Alumnos</td>
+                <td><span class="code-formula">(Alumnos en Eventos / Total Alumnos) × 100</span></td>
+                <td><span class="badge-target">≥ 80%</span></td>
+                <td>Trimestral</td>
+              </tr>
+              <tr>
+                <td><strong>Logro Pedagógico (ILPI)</strong></td>
+                <td>Fábrica de Cantantes / Calidad</td>
+                <td><span class="code-formula">(Alumnos con Meta / Alumnos Iniciales) × 100</span></td>
+                <td><span class="badge-target">≥ 85%</span></td>
+                <td>Por Ciclo</td>
+              </tr>
+              <tr>
+                <td><strong>Resolución de Fricciones (TRPF)</strong></td>
+                <td>Espina Digital / Reputación</td>
+                <td><span class="code-formula">(Quejas Resueltas &lt; 24h / Total Quejas) × 100</span></td>
+                <td><span class="badge-target">100% (&lt; 24h)</span></td>
+                <td>Mensual</td>
+              </tr>
+              <tr>
+                <td><strong>Validación Pre-Arriendo (UVPA)</strong></td>
+                <td>Espejismo del Gran Local / Deuda</td>
+                <td><span class="code-formula">(Alumnos Activos / 30 Alumnos) × 100</span></td>
+                <td><span class="badge-target">≥ 100% (3 meses)</span></td>
+                <td>Mensual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 13: TABLA RESUMEN - INDICADORES DE CRECIMIENTO -->
+    <section class="slide" id="slide-13">
+      <div>
+        <span class="eyebrow">Cuadro de Mando Directivo · Síntesis Comercial y Financiera</span>
+        <h2 class="slide-title">Tabla Resumen: Crecimiento y Finanzas</h2>
+        <p class="slide-subtitle">
+          Consolidado de fórmulas matemáticas y metas a priori para la captación, fidelización y solvencia.
+        </p>
+
+        <div class="table-container">
+          <table class="table-clean">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Indicador</th>
+                <th style="width: 22%;">Enfoque Estratégico</th>
+                <th style="width: 30%;">Fórmula Matemática</th>
+                <th style="width: 14%;">Meta a Priori</th>
+                <th style="width: 10%;">Frecuencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Retención Trimestral</strong></td>
+                <td>Fidelización de Familias</td>
+                <td><span class="code-formula">(Alumnos Renuevan / Alumnos Fin Ciclo) × 100</span></td>
+                <td><span class="badge-target">≥ 80% – 85%</span></td>
+                <td>Trimestral</td>
+              </tr>
+              <tr>
+                <td><strong>Conversión de Prospectos</strong></td>
+                <td>Venta Consultiva WhatsApp</td>
+                <td><span class="code-formula">(Inscritos Pagados / Informes Solicitados) × 100</span></td>
+                <td><span class="badge-target">≥ 25% – 35%</span></td>
+                <td>Mensual</td>
+              </tr>
+              <tr>
+                <td><strong>Recomendación Orgánica</strong></td>
+                <td>Calidad de "Boca a Boca"</td>
+                <td><span class="code-formula">(Inscritos Referidos / Total Nuevos) × 100</span></td>
+                <td><span class="badge-target">≥ 60%</span></td>
+                <td>Por Ciclo</td>
+              </tr>
+              <tr>
+                <td><strong>Meses de Reserva Operativa</strong></td>
+                <td>Resistencia Financiera</td>
+                <td><span class="code-formula">Fondo Reserva (MXN) / Costo Fijo Mes (MXN)</span></td>
+                <td><span class="badge-target">≥ 3 Meses</span></td>
+                <td>Mensual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 14: APLICACIÓN PRÁCTICA - TUS 3 NÚMEROS DE ESTE MES -->
+    <section class="slide" id="slide-14">
+      <div>
+        <span class="eyebrow">Paso a la Acción · Implementación Ligera</span>
+        <h2 class="slide-title">Tu Tablero Inicial de 15 Minutos</h2>
+        <p class="slide-subtitle">
+          Para arrancar con calma sin abrumarte con 9 métricas, este mes registraremos solo tus tres números prioritarios.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Paso 1 · Tu Tiempo</span>
+              <span style="font-weight:700; color:var(--gold-accent);">Semanal</span>
+            </div>
+            <div class="card-title">1. Registro de Horas Administrativas (ICA)</div>
+            <div class="card-body">
+              <p>Anotar cada viernes cuántas horas dedicaste a dar clases vs. cuántas horas gastaste contestando chats o cobrando.</p>
+              <p><strong>Objetivo:</strong> Asegurar que la administración no supere el 15% de tu semana y blindar tu tiempo docente.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Paso 2 · Tu Matrícula</span>
+              <span style="font-weight:700; color:var(--gold-accent);">Mensual</span>
+            </div>
+            <div class="card-title">2. Alumnos Activos hacia la Meta (UVPA)</div>
+            <div class="card-body">
+              <p>Contar el número exacto de alumnos activos que tienen su pago al día al inicio de cada mes.</p>
+              <p><strong>Objetivo:</strong> Ver con claridad cuánto falta para los 30 alumnos antes de comprometer cualquier renta fija de local.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-tag">Paso 3 · Tu Prestigio</span>
+              <span style="font-weight:700; color:var(--gold-accent);">Por Ciclo</span>
+            </div>
+            <div class="card-title">3. Fuente de Alumnos Nuevos (% Boca a Boca)</div>
+            <div class="card-body">
+              <p>Hacer una sola pregunta a cada nueva familia que se inscriba: <em>"¿Cómo supiste de nosotros?"</em>.</p>
+              <p><strong>Objetivo:</strong> Confirmar que tus propios alumnos siguen siendo tus mayores embajadores en Monterrey.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px; text-align: center; padding: 14px 20px; background: var(--surface-inner); border-radius: 8px; border: 1px dashed var(--cream-border);">
+          <span style="font-size: 0.92rem; color: var(--cream); font-weight: 600;">
+            "La dirección no consiste en controlar cada minuto, sino en mirar los números correctos para tomar decisiones con libertad."
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BRANDING INMUTABLE DE CONSTANZA VALENTINA -->
+  <div class="branding">
+    <span class="logo-script">Constanza Valentina</span>
+    <span class="tagline">CONÓCETE · DECIDE · DISEÑA · EJECUTA</span>
+  </div>
+
+  <!-- AYUDA DE TECLADO -->
+  <div class="keyboard-hint">
+    Usa [←] [→] o [Espacio] para navegar · [T] Tema
+  </div>
+
+  <!-- BARRA DE CONTROLES FIJA -->
+  <nav class="nav-controls" aria-label="Navegación de presentación">
+    <button class="nav-btn" id="prevBtn" title="Lámina anterior (Flecha izquierda)" aria-label="Anterior">←</button>
+    <span class="slide-counter" id="slideCounter">01 / 14</span>
+    <button class="nav-btn" id="nextBtn" title="Siguiente lámina (Flecha derecha / Espacio)" aria-label="Siguiente">→</button>
+    <button class="nav-btn" id="homeBtn" title="Volver al inicio (Tecla Home)" aria-label="Inicio">⌂</button>
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema claro / oscuro (Tecla T)">
+      <span id="themeIcon">◐</span>
+      <span id="themeLabel">Modo Claro</span>
+    </button>
+  </nav>
+
+  <!-- JAVASCRIPT: NAVEGACIÓN Y CAMBIO DE TEMA DUAL -->
+  <script>
+    (function() {
+      'use strict';
+
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const homeBtn = document.getElementById('homeBtn');
+      const slideCounter = document.getElementById('slideCounter');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function updateSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+
+        slides[currentIndex].classList.remove('active');
+        currentIndex = index;
+        slides[currentIndex].classList.add('active');
+
+        const currentNum = String(currentIndex + 1).padStart(2, '0');
+        const totalNum = String(totalSlides).padStart(2, '0');
+        slideCounter.textContent = `${currentNum} / ${totalNum}`;
+
+        prevBtn.disabled = (currentIndex === 0);
+        prevBtn.style.opacity = (currentIndex === 0) ? '0.35' : '1';
+        prevBtn.style.cursor = (currentIndex === 0) ? 'default' : 'pointer';
+
+        nextBtn.disabled = (currentIndex === totalSlides - 1);
+        nextBtn.style.opacity = (currentIndex === totalSlides - 1) ? '0.35' : '1';
+        nextBtn.style.cursor = (currentIndex === totalSlides - 1) ? 'default' : 'pointer';
+      }
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          updateSlide(currentIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          updateSlide(currentIndex - 1);
+        }
+      }
+
+      function goHome() {
+        updateSlide(0);
+      }
+
+      function toggleTheme() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme') || 'dark';
+        const newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+        html.setAttribute('data-theme', newTheme);
+        themeLabel.textContent = (newTheme === 'dark') ? 'Modo Claro' : 'Modo Oscuro';
+      }
+
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      homeBtn.addEventListener('click', goHome);
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      window.addEventListener('keydown', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'PageDown':
+          case ' ':
+            e.preventDefault();
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+          case 'PageUp':
+            e.preventDefault();
+            prevSlide();
+            break;
+          case 'Home':
+            e.preventDefault();
+            goHome();
+            break;
+          case 't':
+          case 'T':
+            e.preventDefault();
+            toggleTheme();
+            break;
+        }
+      });
+
+      updateSlide(0);
+    })();
+  </script>
+</body>
+</html>

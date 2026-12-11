@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida, Mayté · Riesgos de Crecer y Cómo Mitigarlos</title>
+  
+  <!-- Tipografía Oficial: Plus Jakarta Sans (Moderna, Humana, Editorial) y Great Vibes (Firma) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES DE COLOR Y TEMAS (VINO TINTO SÓLIDO Y COLOR CREMA)
+       ========================================================================== */
+    :root[data-theme="dark"] {
+      /* Fondo Sólido Vino Tinto (sin degradé) */
+      --bg-main: #20040a;
+      --surface-card: #2c0810;
+      --surface-card-hover: #360b15;
+      --surface-inner: #190308;
+      
+      /* Color Crema para acentos, bordes y detalles (adiós al amarillo) */
+      --cream-light: #fdfaf5;
+      --cream: #f5efe4;
+      --cream-dim: #d9cdbe;
+      --cream-border: rgba(245, 239, 228, 0.24);
+      --cream-border-hover: rgba(245, 239, 228, 0.65);
+      --cream-badge: rgba(245, 239, 228, 0.10);
+      
+      --text-main: #fdfaf5;       /* Crema luminosa */
+      --text-muted: #d9cdbe;      /* Crema suave de lectura */
+      --text-soft: #a8968d;       /* Tono neutro apagado */
+      
+      --wine-tag: #4d0e19;
+      --wine-tag-text: #fce8ec;
+      --shadow: 0 14px 38px rgba(0, 0, 0, 0.60);
+      --bar-bg: #150206;
+    }
+
+    :root[data-theme="light"] {
+      /* Fondo Sólido Crema Papel */
+      --bg-main: #f7f2e8;
+      --surface-card: #ffffff;
+      --surface-card-hover: #fcfbfa;
+      --surface-inner: #f3ece0;
+      
+      /* Acentos en Vino Tinto para Modo Claro */
+      --cream-light: #20040a;
+      --cream: #6e0c19;
+      --cream-dim: #4d0a13;
+      --cream-border: rgba(110, 12, 25, 0.20);
+      --cream-border-hover: rgba(110, 12, 25, 0.65);
+      --cream-badge: rgba(110, 12, 25, 0.08);
+      
+      --text-main: #20040a;       /* Vino carbón profundo */
+      --text-muted: #4e141e;      /* Vino medio de lectura */
+      --text-soft: #7a3c46;
+      
+      --wine-tag: #f7e7ea;
+      --wine-tag-text: #6e0c19;
+      --shadow: 0 10px 30px rgba(78, 12, 22, 0.08);
+      --bar-bg: #eae3d5;
+    }
+
+    /* ==========================================================================
+       RESET Y ARQUITECTURA "ZERO-SCROLL"
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden; /* Cero scrollbar en láminas */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* VIEWPORT Y LÁMINAS */
+    .viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 44px 92px 44px;
+      position: relative;
+      height: calc(100vh - 92px);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      animation: fadeInSlide 0.32s ease-out forwards;
+      max-height: 82vh;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       CABECERAS Y TIPOGRAFÍA HUMANA (PLUS JAKARTA SANS)
+       ========================================================================== */
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--cream);
+      background: var(--cream-badge);
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--cream-border);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      content: "✦";
+      font-size: 8px;
+      color: var(--cream-dim);
+      opacity: 0.8;
+    }
+
+    .slide-title {
+      font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title em {
+      font-style: normal;
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(0.85rem, 1.05vw, 0.98rem);
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      max-width: 900px;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       TARJETAS Y CONTENEDORES AMPLIOS (CERO SOBRECARGA)
+       ========================================================================== */
+    .card-full {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 26px 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      transition: border-color 0.25s ease;
+    }
+
+    .card-full:hover {
+      border-color: var(--cream-border-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--cream-border);
+    }
+
+    .card-tag {
+      font-size: 0.70rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: var(--cream-badge);
+      color: var(--cream);
+      border: 1px solid var(--cream-border);
+    }
+
+    .card-tag.tag-warning {
+      background: var(--wine-tag);
+      color: var(--wine-tag-text);
+      border: 1px solid rgba(245, 176, 186, 0.3);
+    }
+
+    .card-heading {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Estilo de Bloque Narrativo / Ejemplo */
+    .narrative-box {
+      font-size: clamp(0.92rem, 1.08vw, 1.05rem);
+      line-height: 1.62;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      background: var(--surface-inner);
+      padding: 20px 24px;
+      border-radius: 12px;
+      border: 1px dashed var(--cream-border);
+    }
+
+    .narrative-box p {
+      margin-bottom: 12px;
+    }
+
+    .narrative-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .diagnosis-box {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--cream-border);
+      padding-top: 14px;
+      line-height: 1.48;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .diagnosis-box strong {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    /* Estilo de Consejos de Mitigación en Grid 2x2 */
+    .advice-lead-text {
+      font-size: clamp(0.90rem, 1.05vw, 1rem);
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .advice-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .advice-card-item {
+      background: var(--surface-inner);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .advice-card-item:hover {
+      border-color: var(--cream-border-hover);
+      transform: translateY(-2px);
+    }
+
+    .advice-card-item h4 {
+      font-size: 0.88rem;
+      color: var(--cream);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .advice-card-item p {
+      font-size: clamp(0.80rem, 0.9vw, 0.86rem);
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       LÁMINAS ESPECÍFICAS
+       ========================================================================== */
+    /* Portada Minimalista (Lámina 1) */
+    .hero-minimal {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 20px;
+      padding: 72px 52px;
+      max-width: 840px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-minimal::after {
+      content: "";
+      width: 90px;
+      height: 3px;
+      background: var(--cream);
+      margin-top: 26px;
+      border-radius: 2px;
+      opacity: 0.8;
+    }
+
+    .hero-minimal h1 {
+      font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+      margin-bottom: 12px;
+      color: var(--cream-light);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .hero-minimal .hero-sub {
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    /* Diario Reflexivo (Lámina 12) - 5 Preguntas Equilibradas */
+    .journal-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .journal-card {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      position: relative;
+    }
+
+    .journal-card::before {
+      content: "✒";
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      color: var(--cream);
+      font-size: 0.95rem;
+      opacity: 0.45;
+    }
+
+    .journal-number {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .journal-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .journal-prompt {
+      font-size: clamp(0.77rem, 0.86vw, 0.82rem);
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-style: italic;
+      background: var(--surface-inner);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 2px solid var(--cream);
+      margin-top: 4px;
+    }
+
+    /* Espacio de Diálogo (Lámina 13) - Centrado y Amplio */
+    .dialogue-single-card {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 34px 40px;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .dialogue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .dialogue-item {
+      font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+      line-height: 1.5;
+      color: var(--text-main);
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .dialogue-item::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: var(--cream);
+      font-size: 14px;
+    }
+
+    .dialogue-item strong {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    /* APA (Lámina 14) */
+    .apa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .apa-card {
+      background: var(--surface-card);
+      border: 1px solid var(--cream-border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      max-height: 58vh;
+      overflow-y: auto;
+    }
+
+    .apa-item {
+      font-size: 0.74rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+      margin-bottom: 11px;
+      padding-left: 22px;
+      text-indent: -22px;
+    }
+
+    .apa-item em {
+      color: var(--cream);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       BRANDING CONSTANZA VALENTINA (INMUTABLE - ABAJO A LA IZQUIERDA)
+       ========================================================================== */
+    .branding {
+      position: fixed;
+      bottom: 22px;
+      left: 36px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .branding .logo-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 34px;
+      line-height: 0.95;
+      color: var(--cream);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .branding .tagline {
+      font-size: 8px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-top: 4px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       BARRA DE CONTROLES FIJA (ABAJO A LA DERECHA)
+       ========================================================================== */
+    .nav-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 36px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bar-bg);
+      padding: 7px 16px;
+      border-radius: 40px;
+      border: 1px solid var(--cream-border);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--cream);
+      color: var(--text-main);
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn.icon-only {
+      width: 36px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 14px;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--cream);
+      color: #20040a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(245, 239, 228, 0.35);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      border-color: var(--cream-border);
+    }
+
+    .slide-counter {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 1.5px;
+      padding: 0 8px;
+      min-width: 82px;
+      text-align: center;
+    }
+
+    .theme-toggle-btn {
+      background: var(--cream-badge);
+      border: 1px solid var(--cream-border);
+      color: var(--cream);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--cream);
+      color: #20040a;
+    }
+
+    /* Teclado Hint */
+    .keyboard-hint {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIEWPORT PRINCIPAL CON LAS 14 LÁMINAS -->
+  <main class="viewport">
+
+    <!-- LÁMINA 1: PORTADA MINIMALISTA -->
+    <section class="slide active" id="slide-1">
+      <div class="hero-minimal">
+        <h1 class="slide-title">Bienvenida, Mayté</h1>
+        <div class="hero-sub">Riesgos de crecer y cómo mitigarlos</div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 2: RIESGO 1 (PARTE 1: EN QUÉ CONSISTE / SOBRECARGA MENTAL) -->
+    <section class="slide" id="slide-2">
+      <div>
+        <span class="eyebrow">Riesgo 1 · Crisis de Delegación (Churchill &amp; Lewis, 1983; Merchant &amp; Van der Stede, 2017)</span>
+        <h2 class="slide-title">Riesgo 1: La Trampa de la Omnipresencia</h2>
+        <p class="slide-subtitle">Parte 1: En qué consiste el riesgo y cómo se manifiesta la sobrecarga mental.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag tag-warning">En qué consiste este riesgo</span>
+              <span class="card-heading">La Sobrecarga Mental y el Micromanaging</span>
+            </div>
+            <div class="narrative-box">
+              <p>
+                La trampa de la omnipresencia ocurre cuando la fundadora cae en un <strong>micromanaging continuo</strong>: no puede sacarse de la cabeza las tareas diarias y le cuesta profundamente delegar. Siente que si no responde ella misma cada mensaje de WhatsApp, si no revisa personalmente cómo calienta la voz cada alumno o si no cobra cada mensualidad, las cosas saldrán mal o se perderá la calidad de la escuela.
+              </p>
+              <p>
+                Al no poder soltar la supervisión constante de cada detalle operativo, la fundadora termina saturada mentalmente, viviendo en un estado de alerta permanente apagando incendios del día a día, sin energía ni tiempo para pensar en la estrategia de crecimiento del negocio.
+              </p>
+            </div>
+          </div>
+          <div class="diagnosis-box">
+            <span>⚠️</span>
+            <p><strong>Diagnóstico Técnico:</strong> Síndrome de omnipotencia y cuello de botella operativo. El negocio se estanca porque no puede crecer más allá de las horas físicas que la fundadora puede resistir sin colapsar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 3: RIESGO 1 (PARTE 2: ESTRATEGIA DE BLINDAJE DIRECTIVO) -->
+    <section class="slide" id="slide-3">
+      <div>
+        <span class="eyebrow">Riesgo 1 · Arquitectura de Delegación y Sistemas MCS (Merchant &amp; Van der Stede, 2017)</span>
+        <h2 class="slide-title">Riesgo 1: La Trampa de la Omnipresencia</h2>
+        <p class="slide-subtitle">Parte 2: Estrategia de blindaje directivo y consejos prácticos de mitigación.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">Estrategia de Blindaje Directivo</span>
+              <span class="card-heading">Consejos Prácticos de Mitigación</span>
+            </div>
+            <p class="advice-lead-text">
+              Superar esta trampa no significa desentenderse por completo (abdicación), sino <strong>construir sistemas de delegación con control de resultados</strong>:
+            </p>
+            <div class="advice-grid-2x2">
+              <div class="advice-card-item">
+                <h4>✦ Separar Operación de Dirección</h4>
+                <p>Identifica qué tareas diarias son repetitivas (cobranzas, agenda, confirmación de horarios) y conviértelas en checklists sencillos para delegar en un asistente.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Control por Resultados, no por Minutos</h4>
+                <p>Deja de vigilar el paso a paso de cada clase. Evalúa a los profesores por hitos tangibles: retención mensual de alumnos, asistencia y satisfacción.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Bloques Blindados de Estrategia</h4>
+                <p>Reserva al menos medio día a la semana en tu calendario donde esté prohibido dar clases o contestar mensajes operativos, dedicado 100% a planificar recitales, finanzas y alianzas.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Aceptar la Curva de Aprendizaje</h4>
+                <p>Delegar implica aceptar que al principio otra persona hará la tarea al 80% de tu perfección; con pautas claras y retroalimentación, llegará al 100% sin consumirte la vida.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diagnosis-box" style="margin-top: 14px;">
+            <span>💡</span>
+            <p><strong>Principio Rector:</strong> La fundadora cuida la visión y la estrategia; el sistema estructurado cuida la rutina diaria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 4: RIESGO 2 (PARTE 1: SITUACIÓN EN ESCUELA DE CANTO) -->
+    <section class="slide" id="slide-4">
+      <div>
+        <span class="eyebrow">Riesgo 2 · Ventaja Competitiva y Marco VRIO (Umbrex, 2024)</span>
+        <h2 class="slide-title">Riesgo 2: La Fuga del Maestro</h2>
+        <p class="slide-subtitle">Parte 1: La situación crítica de copia del método y fuga de alumnos.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag tag-warning">Situación en Escuela de Canto</span>
+              <span class="card-heading">El Escenario Crítico</span>
+            </div>
+            <div class="narrative-box">
+              <p>
+                «Contratas a un cantante talentoso para absorber la alta demanda vespertina. Durante seis meses le compartes con total apertura tu método de colocación mixta, tus ejercicios de apoyo diafragmático sin tensión y cómo tratar a alumnos con miedo escénico.»
+              </p>
+              <p>
+                «Un día, tras ganar la confianza de tus alumnos, el profesor renuncia sorpresivamente, arrienda una sala a tres cuadras y les escribe por mensaje directo ofreciéndoles clases a menor precio. Te quedas con las salas vacías y la frustración de haber financiado a tu propio competidor.»
+              </p>
+            </div>
+          </div>
+          <div class="diagnosis-box">
+            <span>⚠️</span>
+            <p><strong>Diagnóstico Técnico:</strong> La ventaja competitiva residía exclusivamente en un individuo y no en la organización (recurso no protegido bajo marco RBV / VRIO).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 5: RIESGO 2 (PARTE 2: ESTRATEGIA DE BLINDAJE DIRECTIVO) -->
+    <section class="slide" id="slide-5">
+      <div>
+        <span class="eyebrow">Riesgo 2 · Mecanismos de Aislamiento y Retención (Simons, 1995)</span>
+        <h2 class="slide-title">Riesgo 2: La Fuga del Maestro</h2>
+        <p class="slide-subtitle">Parte 2: Estrategia de blindaje directivo e institucionalización del método.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">Estrategia de Blindaje Directivo</span>
+              <span class="card-heading">Consejos Prácticos de Mitigación</span>
+            </div>
+            <p class="advice-lead-text">
+              La protección no se logra ocultando el conocimiento, sino institucionalizándolo en un <strong>ecosistema que ningún profesor independiente pueda replicar en solitario</strong>:
+            </p>
+            <div class="advice-grid-2x2">
+              <div class="advice-card-item">
+                <h4>✦ Manual de Pedagogía Vocal</h4>
+                <p>Registra tu método por escrito bajo propiedad intelectual de la escuela; el alumno percibe que la excelencia proviene de la metodología oficial de la marca.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Ecosistema de Valor Agregado</h4>
+                <p>Rodea la clase de elementos que un profesor solo no puede costear: software de análisis vocal, pianista acompañante, recitales en teatros y comunidad activa.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Contratos de Límites (Boundaries)</h4>
+                <p>Incorpora cláusulas de confidencialidad (NDA), cesión de materiales y acuerdos de no captación de alumnos (non-solicitation) durante y tras el contrato.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Incentivos de Retención Docente</h4>
+                <p>Diseña un plan de carrera (Junior, Senior, Coordinador) y bonos ligados a la permanencia de los alumnos para que ganen más dentro que fuera.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diagnosis-box" style="margin-top: 14px;">
+            <span>💡</span>
+            <p><strong>Clave Estratégica:</strong> Un profesor que se marcha solo se lleva su voz; no puede llevarse tu plataforma, tus recitales ni tu comunidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 6: RIESGO 3 (PARTE 1: SITUACIÓN EN ESCUELA DE CANTO) -->
+    <section class="slide" id="slide-6">
+      <div>
+        <span class="eyebrow">Riesgo 3 · Teoría del Burnout y Calidad de Servicio (Maslach et al., 2001)</span>
+        <h2 class="slide-title">Riesgo 3: La Fábrica de Cantantes</h2>
+        <p class="slide-subtitle">Parte 1: La situación de sobrecarga docente y despersonalización del servicio.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag tag-warning">Situación en Escuela de Canto</span>
+              <span class="card-heading">El Escenario Crítico</span>
+            </div>
+            <div class="narrative-box">
+              <p>
+                «Para pagar un nuevo arriendo, una profesora de tu equipo imparte 7 horas seguidas de técnica vocal todos los días. Al llegar a su última alumna de las 19:00 horas, la profesora tiene la voz exhausta, la mente embotada y ni siquiera recuerda qué canción trabajaron la semana pasada ni qué bloqueo emocional tenía la alumna.»
+              </p>
+              <p>
+                «La estudiante, que esperaba el trato cálido y dedicado que vio en tus videos, siente que está en una cinta de montaje burocrática e impersonal, perdiendo la motivación y cancelando su matrícula al mes siguiente.»
+              </p>
+            </div>
+          </div>
+          <div class="diagnosis-box">
+            <span>⚠️</span>
+            <p><strong>Diagnóstico Técnico:</strong> La despersonalización (cinismo) es la defensa psicológica inevitable ante la sobrecarga de trabajo y la falta de sistemas estructurados de memoria escolar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 7: RIESGO 3 (PARTE 2: ESTRATEGIA DE BLINDAJE DIRECTIVO) -->
+    <section class="slide" id="slide-7">
+      <div>
+        <span class="eyebrow">Riesgo 3 · Sistemas CRM y Gestión de Carga (Anthony &amp; Govindarajan, 2007)</span>
+        <h2 class="slide-title">Riesgo 3: La Fábrica de Cantantes</h2>
+        <p class="slide-subtitle">Parte 2: Estrategia de blindaje directivo y personalización a escala.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">Estrategia de Blindaje Directivo</span>
+              <span class="card-heading">Consejos Prácticos de Mitigación</span>
+            </div>
+            <p class="advice-lead-text">
+              La personalización a gran escala no se sostiene con buena memoria, sino con <strong>gestión de la carga laboral del docente y soporte digital estructurado</strong>:
+            </p>
+            <div class="advice-grid-2x2">
+              <div class="advice-card-item">
+                <h4>✦ Topes de Carga Diaria y Descansos</h4>
+                <p>Limita la densidad horaria por docente (máximo 4 a 5 clases individuales al día) con pausas de recuperación vocal obligatorias para proteger su empatía.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ CRM Vocal (Ficha Digital)</h4>
+                <p>Registra las metas profundas de cada alumno (cantar en un evento, vencer el pánico), su repertorio, patologías y avances técnicos clase a clase.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Memoria Compartida</h4>
+                <p>Gracias a la Ficha Vocal, cualquier profesor suplente o directivo conoce la historia del alumno al detalle antes de que pise la sala.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Coordinador de Experiencia</h4>
+                <p>Desacopla la calidez de la sola hora técnica mediante llamadas de bienvenida, diagnóstico a los 30 días y seguimiento de satisfacción.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diagnosis-box" style="margin-top: 14px;">
+            <span>💡</span>
+            <p><strong>Clave Estratégica:</strong> Un docente descansado retiene la capacidad biológica de empatía y escucha activa que fideliza a tus estudiantes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 8: RIESGO 4 (PARTE 1: SITUACIÓN EN ESCUELA DE CANTO) -->
+    <section class="slide" id="slide-8">
+      <div>
+        <span class="eyebrow">Riesgo 4 · Antifragilidad y Gestión de Reputación (Taleb, 2012)</span>
+        <h2 class="slide-title">Riesgo 4: La Espina Digital</h2>
+        <p class="slide-subtitle">Parte 1: La situación de críticas públicas, reseñas falsas y sabotaje.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag tag-warning">Situación en Escuela de Canto</span>
+              <span class="card-heading">El Escenario Crítico</span>
+            </div>
+            <div class="narrative-box">
+              <p>
+                «Una alumna falta a tres clases sin aviso y, al informarle con el reglamento en mano que sus horas no son recuperables, publica una reseña furiosa de 1 estrella en Google acusando a la escuela de 'estafadores sin vocación'.»
+              </p>
+              <p>
+                «Dos días después, aparecen otras dos reseñas negativas de perfiles sin foto redactadas sospechosamente por un competidor local. Tu impulso inmediato es discutir con vehemencia en el muro público o sentir que tu reputación de años quedó destruida ante nuevos prospectos.»
+              </p>
+            </div>
+          </div>
+          <div class="diagnosis-box">
+            <span>⚠️</span>
+            <p><strong>Diagnóstico Técnico:</strong> Fragilidad reputacional provocada por carecer de canales de escucha interna previa y ausencia de un protocolo desapasionado de crisis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 9: RIESGO 4 (PARTE 2: ESTRATEGIA DE BLINDAJE DIRECTIVO) -->
+    <section class="slide" id="slide-9">
+      <div>
+        <span class="eyebrow">Riesgo 4 · Escucha Proactiva y Prueba Social (Abernikhina, 2025)</span>
+        <h2 class="slide-title">Riesgo 4: La Espina Digital</h2>
+        <p class="slide-subtitle">Parte 2: Estrategia de blindaje directivo y reputación blindada.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">Estrategia de Blindaje Directivo</span>
+              <span class="card-heading">Consejos Prácticos de Mitigación</span>
+            </div>
+            <p class="advice-lead-text">
+              El blindaje no radica en evitar que alguien se queje, sino en <strong>escuchar en privado antes de que explote en público y diluir los ataques con evidencia abrumadora</strong>:
+            </p>
+            <div class="advice-grid-2x2">
+              <div class="advice-card-item">
+                <h4>✦ Escucha Proactiva Interna (NPS)</h4>
+                <p>Aplica encuestas breves tras la 6ª u 8ª clase; resolver cualquier inconformidad en privado evita que el usuario recurra a internet a desahogarse.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Protocolo de Respuesta (&lt;24h)</h4>
+                <p>Responde siempre con serenidad, empatía profesional y sin confrontar, invitando a una llamada privada con dirección para solucionar el caso.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Estrategia Antifraude</h4>
+                <p>Responde con elegancia: <em>«Verificamos nuestra base de matrículas y no figura tu nombre. Te invitamos a comunicarte con dirección»</em> e impugna ante la plataforma.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Masa Crítica de Prueba Social</h4>
+                <p>Solicita sistemáticamente reseñas y testimonios en video a tus alumnos satisfechos; 150 valoraciones de 5 estrellas diluyen matemáticamente cualquier ataque.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diagnosis-box" style="margin-top: 14px;">
+            <span>💡</span>
+            <p><strong>Clave Estratégica:</strong> La transparencia y un volumen abrumador de testimonios genuinos son el escudo definitivo frente a cualquier sabotaje.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 10: RIESGO 5 (PARTE 1: SITUACIÓN EN ESCUELA DE CANTO) -->
+    <section class="slide" id="slide-10">
+      <div>
+        <span class="eyebrow">Riesgo 5 · Apalancamiento Operativo (DOL) y Financiero (Yunus et al., 2025)</span>
+        <h2 class="slide-title">Riesgo 5: El Espejismo del Gran Local</h2>
+        <p class="slide-subtitle">Parte 1: La situación de sobreendeudamiento, costos fijos y estacionalidad.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag tag-warning">Situación en Escuela de Canto</span>
+              <span class="card-heading">El Escenario Crítico</span>
+            </div>
+            <div class="narrative-box">
+              <p>
+                «En pleno mes de abril, con lista de espera de alumnos, decides dar el 'gran salto': arriendas una casona enorme, gastas tus ahorros y tomas un crédito bancario para insonorizar 5 salas, y contratas recepcionista y profesores con sueldo fijo completo.»
+              </p>
+              <p>
+                «Todo va de maravilla hasta enero y febrero, cuando la mitad de los alumnos suspende por vacaciones de verano. Tus ingresos se desploman un 50%, pero el arriendo del edificio, las cuotas del crédito y las nóminas fijas siguen intactas, asfixiando tu liquidez.»
+              </p>
+            </div>
+          </div>
+          <div class="diagnosis-box">
+            <span>⚠️</span>
+            <p><strong>Diagnóstico Técnico:</strong> Alto Grado de Apalancamiento Operativo (DOL) y Financiero (DFL), que eleva drásticamente el punto de equilibrio ante fluctuaciones estacionales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 11: RIESGO 5 (PARTE 2: ESTRATEGIA DE BLINDAJE DIRECTIVO) -->
+    <section class="slide" id="slide-11">
+      <div>
+        <span class="eyebrow">Riesgo 5 · Modelo Asset-Light y Variabilización (Merchant &amp; Van der Stede, 2017)</span>
+        <h2 class="slide-title">Riesgo 5: El Espejismo del Gran Local</h2>
+        <p class="slide-subtitle">Parte 2: Estrategia de blindaje directivo y estructura modular liviana.</p>
+
+        <div class="card-full">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">Estrategia de Blindaje Directivo</span>
+              <span class="card-heading">Consejos Prácticos de Mitigación</span>
+            </div>
+            <p class="advice-lead-text">
+              En servicios pedagógicos, la verdadera rentabilidad no radica en el tamaño de la fachada, sino en <strong>mantener una estructura modular liviana (Asset-Light)</strong>:
+            </p>
+            <div class="advice-grid-2x2">
+              <div class="advice-card-item">
+                <h4>✦ Variabilización de Nómina</h4>
+                <p>Estructura sueldos mixtos con una base modesta por disponibilidad más una tarifa variable por alumno atendido; si la demanda baja, el costo salarial se contrae.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Expansión Modular de Salas</h4>
+                <p>Subarrienda salas por bloques de horas o haz convenios con estudios de grabación; asume locales propios rígidos recién al superar el 85% de ocupación estable.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Cero Deuda Asfixiante</h4>
+                <p>Financia adecuaciones acústicas con matrículas anticipadas con descuento y utilidades acumuladas, nunca con préstamos a altas tasas de interés fijo.</p>
+              </div>
+              <div class="advice-card-item">
+                <h4>✦ Fondo de Reserva (3-6 Meses)</h4>
+                <p>Mantén en cuenta bancaria intocable un colchón de liquidez equivalente a 3 a 6 meses de costos fijos mínimos para sortear cualquier baja estacional con total calma.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diagnosis-box" style="margin-top: 14px;">
+            <span>💡</span>
+            <p><strong>Clave Estratégica:</strong> Crecer liviana te otorga la paz mental de saber que tu escuela resiste cualquier temporada baja sin sobresaltos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 12: DIARIO REFLEXIVO (5 PREGUNTAS CLAVE) -->
+    <section class="slide" id="slide-12">
+      <div>
+        <span class="eyebrow">Cuaderno de Dirección · Introspección Estratégica</span>
+        <h2 class="slide-title">Diario Reflexivo</h2>
+        <p class="slide-subtitle">Cinco interrogantes clave para reflexionar en tu cuaderno de notas durante la semana.</p>
+
+        <div class="journal-grid-5">
+          <div class="journal-card">
+            <span class="journal-number">Reflexión 1 · La Omnipresencia</span>
+            <div class="journal-title">Sobre Micromanaging y Control</div>
+            <p class="journal-prompt">
+              «¿Qué tareas operativas de tu día a día te cuesta soltar porque sientes que nadie las hará igual de bien, y cuánto tiempo estratégico te están robando?»
+            </p>
+          </div>
+
+          <div class="journal-card">
+            <span class="journal-number">Reflexión 2 · El Diferenciador</span>
+            <div class="journal-title">Sobre la Fuga de Valor y Ecosistema</div>
+            <p class="journal-prompt">
+              «Si uno de tus profesores decidiera independizarse mañana, ¿qué experiencias, materiales, herramientas o recitales ofrece tu academia que él jamás podría replicar por su cuenta en su propia sala de estar?»
+            </p>
+          </div>
+
+          <div class="journal-card">
+            <span class="journal-number">Reflexión 3 · Memoria de Servicio</span>
+            <div class="journal-title">Sobre la Atención y Personalización</div>
+            <p class="journal-prompt">
+              «¿Dónde residen hoy la historia, los miedos y las metas vocales de cada estudiante: en tu memoria personal, en notas sueltas de WhatsApp o en un sistema estructurado que cualquier profesor pueda consultar?»
+            </p>
+          </div>
+
+          <div class="journal-card" style="grid-column: span 1.5;">
+            <span class="journal-number">Reflexión 4 · Escucha Proactiva</span>
+            <div class="journal-title">Sobre Reputación y Antifragilidad</div>
+            <p class="journal-prompt">
+              «¿Cuentas hoy con un canal privado, ágil y de confianza para que un alumno te diga con total sinceridad que una clase no le gustó antes de que sienta la necesidad de publicarlo en redes sociales?»
+            </p>
+          </div>
+
+          <div class="journal-card" style="grid-column: span 1.5;">
+            <span class="journal-number">Reflexión 5 · Salud Financiera</span>
+            <div class="journal-title">Sobre Costos Fijos y Paz Mental</div>
+            <p class="journal-prompt">
+              «Si el próximo mes tu matrícula cayera un 35% por estacionalidad de vacaciones, ¿tu estructura de costos actual resiste sin sobresaltos o entrarías en angustia financiera inmediata?»
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 13: ESPACIO DE DIÁLOGO (SOLO CONVERSACIÓN ABIERTA Y 3 PREGUNTAS) -->
+    <section class="slide" id="slide-13">
+      <div>
+        <span class="eyebrow">Espacio de Diálogo · Consultoría Estratégica</span>
+        <h2 class="slide-title" style="text-align: center;">Espacio de Diálogo</h2>
+        <p class="slide-subtitle" style="text-align: center; margin: 0 auto 24px auto;">Crecer genera vértigo porque implica soltar el control artesanal para abrazar la arquitectura directiva.</p>
+
+        <div class="dialogue-single-card">
+          <div class="card-top">
+            <span class="card-tag">Conversación Abierta</span>
+            <span class="card-heading">Tres Preguntas para Despejar Inseguridades</span>
+          </div>
+          
+          <ul class="dialogue-list">
+            <li class="dialogue-item">
+              <strong>¿Cuál de los cinco riesgos</strong> resuena con mayor urgencia y preocupación en la etapa actual de tu escuela de música?
+            </li>
+            <li class="dialogue-item">
+              <strong>¿Qué temores u obstáculos</strong> surgen al pensar en soltar el micromanaging diario, delegar en otros profesores o plantear contratos formales a tu equipo?
+            </li>
+            <li class="dialogue-item">
+              <strong>¿Cuál es la primera tarea operativa</strong> que delegarías si supieras con total certeza que no se perderá la calidad ni la calidez del servicio?
+            </li>
+          </ul>
+
+          <div style="text-align: center; border-top: 1px dashed var(--cream-border); padding-top: 16px; margin-top: 24px;">
+            <span style="font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--cream); font-weight: 700;">Conócete · Decide · Diseña · Ejecuta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 14: REFERENCIAS EN APA -->
+    <section class="slide" id="slide-14">
+      <div>
+        <span class="eyebrow">Fundamentación Académica · Rigor Teórico</span>
+        <h2 class="slide-title">Referencias Bibliográficas <em>(Normas APA 7ª Edición)</em></h2>
+        <p class="slide-subtitle">Literatura canónica de gestión estratégica, sistemas de control, teoría del burnout y finanzas corporativas.</p>
+
+        <div class="apa-grid">
+          <div class="apa-card">
+            <div class="apa-item">
+              Abernikhina, I. (2025). The evolution of risk management theories in business. <em>Economics of Systems Development</em>, 7(2), 14–22.
+            </div>
+            <div class="apa-item">
+              Anthony, R. N., &amp; Govindarajan, V. (2007). <em>Management control systems</em> (12th ed.). McGraw-Hill / Irwin.
+            </div>
+            <div class="apa-item">
+              Churchill, N. C., &amp; Lewis, V. L. (1983). The five stages of small business growth. <em>Harvard Business Review</em>, 61(3), 30–50.
+            </div>
+            <div class="apa-item">
+              Maslach, C., &amp; Leiter, M. P. (1997). <em>The truth about burnout: How organizations cause personal stress and what to do about it</em>. Jossey-Bass.
+            </div>
+            <div class="apa-item">
+              Maslach, C., Schaufeli, W. B., &amp; Leiter, M. P. (2001). Job burnout. <em>Annual Review of Psychology</em>, 52(1), 397–422.
+            </div>
+          </div>
+
+          <div class="apa-card">
+            <div class="apa-item">
+              Merchant, K. A., &amp; Van der Stede, W. A. (2017). <em>Management control systems: Performance measurement, evaluation, and incentives</em> (4th ed.). Pearson Education.
+            </div>
+            <div class="apa-item">
+              Simons, R. (1995). <em>Levers of control: How managers use innovative control systems to drive strategic renewal</em>. Harvard Business School Press.
+            </div>
+            <div class="apa-item">
+              Taleb, N. N. (2012). <em>Antifragile: Things that gain from disorder</em>. Random House.
+            </div>
+            <div class="apa-item">
+              Umbrex. (2024). <em>Resource-based view explained</em>. Umbrex Strategy Frameworks.
+            </div>
+            <div class="apa-item">
+              Yunus, M. H., Noriska, N. K. S., Hartati, S., &amp; Septyani, D. (2025). Principles of financial management: Operational leverage and financial leverage. <em>International Journal of Economic Literature (INJOLE)</em>, 2(5), 3441–3453.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BRANDING INMUTABLE DE CONSTANZA VALENTINA (ABAJO A LA IZQUIERDA) -->
+  <div class="branding">
+    <span class="logo-script">Constanza Valentina</span>
+    <span class="tagline">CONÓCETE · DECIDE · DISEÑA · EJECUTA</span>
+  </div>
+
+  <!-- AYUDA DE TECLADO (CENTRO ABAJO) -->
+  <div class="keyboard-hint">
+    Usa las flechas [←] [→] o [Espacio] para navegar
+  </div>
+
+  <!-- BARRA DE CONTROLES FIJA (ABAJO A LA DERECHA) -->
+  <nav class="nav-controls" aria-label="Navegación de presentación">
+    <button class="nav-btn icon-only" id="prevBtn" title="Lámina anterior (Flecha izquierda)" aria-label="Anterior">←</button>
+    <span class="slide-counter" id="slideCounter">01 / 14</span>
+    <button class="nav-btn icon-only" id="nextBtn" title="Siguiente lámina (Flecha derecha / Espacio)" aria-label="Siguiente">→</button>
+    <button class="nav-btn icon-only" id="homeBtn" title="Volver al inicio (Home)" aria-label="Inicio">⌂</button>
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema claro / oscuro (Tecla T)">
+      <span id="themeIcon">☀️</span>
+      <span id="themeLabel">Modo Claro</span>
+    </button>
+  </nav>
+
+  <!-- JAVASCRIPT: NAVEGACIÓN FULLSCREEN Y CAMBIO DE TEMA DUAL -->
+  <script>
+    (function() {
+      'use strict';
+
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const homeBtn = document.getElementById('homeBtn');
+      const counter = document.getElementById('slideCounter');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const htmlEl = document.documentElement;
+
+      function updateSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+
+        slides.forEach((s, idx) => {
+          if (idx === currentIndex) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+
+        const padCurrent = String(currentIndex + 1).padStart(2, '0');
+        const padTotal = String(totalSlides).padStart(2, '0');
+        counter.textContent = `${padCurrent} / ${padTotal}`;
+
+        prevBtn.disabled = (currentIndex === 0);
+        nextBtn.disabled = (currentIndex === totalSlides - 1);
+      }
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          updateSlide(currentIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          updateSlide(currentIndex - 1);
+        }
+      }
+
+      function goHome() {
+        updateSlide(0);
+      }
+
+      function toggleTheme() {
+        const currentTheme = htmlEl.getAttribute('data-theme') || 'dark';
+        if (currentTheme === 'dark') {
+          htmlEl.setAttribute('data-theme', 'light');
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Modo Oscuro';
+        } else {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Modo Claro';
+        }
+      }
+
+      // Event Listeners de Botones
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      homeBtn.addEventListener('click', goHome);
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      // Event Listeners de Teclado
+      window.addEventListener('keydown', (e) => {
+        // Ignorar si el foco está en un input
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goHome();
+        } else if (e.key === 't' || e.key === 'T') {
+          toggleTheme();
+        }
+      });
+
+      // Inicialización
+      updateSlide(0);
+    })();
+  </script>
+</body>
+</html>
